@@ -97,10 +97,17 @@
       setTimeout(finish, 2500);
     });
   }
+  function getReelPhoto(id) {
+    return P.REEL_BG_PHOTOS.find(function (x) { return x.id === id; }) || P.REEL_BG_PHOTOS[0];
+  }
   function preloadImages() {
     const srcs = [];
     ((state.data && state.data.conclusion && state.data.conclusion.images) || []).forEach(function (im) { if (im && im.src) srcs.push(im.src); });
     if (state.reel && state.reel.bgKind === 'image' && state.reel.bgImage) srcs.push(state.reel.bgImage);
+    if (state.reel && state.reel.bgKind === 'photo') {
+      const ph = getReelPhoto(state.reel.bgPhoto);
+      if (ph && ph.src) srcs.push(ph.src);
+    }
     srcs.forEach(getImage);
     return Promise.all(srcs.map(waitForImage));
   }
@@ -346,7 +353,14 @@
       }
       if (saved.reel) {
         const r = deepMerge(clone(P.REEL_DEFAULT), saved.reel);
-        if (r.bgKind === 'video' || (r.bgKind === 'image' && !r.bgImage)) { r.bgKind = 'preset'; r.bgImageName = ''; r.bgVideoName = ''; }
+        // 예전 기본값(딥 그린 그라데이션)으로 저장된 상태는 새 기본값인 핀터 무드 사진(서재 스탠드)으로 이어준다
+        if (!('bgPhoto' in saved.reel) && r.bgKind === 'preset' && r.bgPreset === 'green') {
+          r.bgKind = 'photo';
+          r.bgPhoto = P.REEL_DEFAULT.bgPhoto;
+        }
+        if (r.bgKind === 'video' || (r.bgKind === 'image' && !r.bgImage)) { r.bgKind = 'photo'; r.bgPhoto = P.REEL_DEFAULT.bgPhoto; r.bgImageName = ''; r.bgVideoName = ''; }
+        if (r.bgKind === 'photo' && !P.REEL_BG_PHOTOS.some(function (x) { return x.id === r.bgPhoto; })) r.bgPhoto = P.REEL_DEFAULT.bgPhoto;
+        if (['photo', 'preset', 'image', 'video'].indexOf(r.bgKind) === -1) { r.bgKind = 'photo'; r.bgPhoto = P.REEL_DEFAULT.bgPhoto; }
         if (!Array.isArray(r.items)) r.items = [];
         r.items = r.items.slice(0, 6).map(function (x) { return String(x == null ? '' : x); });
         while (r.items.length < 6) r.items.push('');
@@ -893,8 +907,14 @@
     return { brand: (state.data && state.data.brand) || '@ahyoung.notes' };
   }
   function getReelAssets() {
+    let bgImage = null;
+    if (state.reel.bgKind === 'image' && state.reel.bgImage) bgImage = getImage(state.reel.bgImage);
+    else if (state.reel.bgKind === 'photo') {
+      const ph = getReelPhoto(state.reel.bgPhoto);
+      if (ph && ph.src) bgImage = getImage(ph.src);
+    }
     return {
-      bgImage: (state.reel.bgKind === 'image' && state.reel.bgImage) ? getImage(state.reel.bgImage) : null,
+      bgImage: bgImage,
       bgVideo: (state.reel.bgKind === 'video') ? reelVideoEl : null,
       brand: (state.data && state.data.brand) || '@ahyoung.notes'
     };
@@ -997,6 +1017,10 @@
     const p = P.REEL_BG_PRESETS.find(function (x) { return x.id === id; });
     return p ? p.label : '딥 그린';
   }
+  function bgPhotoLabel(id) {
+    const p = P.REEL_BG_PHOTOS.find(function (x) { return x.id === id; });
+    return p ? p.label : P.REEL_BG_PHOTOS[0].label;
+  }
   function reelFieldInput(label, path, value, opts) {
     opts = opts || {};
     const ph = opts.placeholder ? ' placeholder="' + esc(opts.placeholder) + '"' : '';
@@ -1014,12 +1038,16 @@
     const listHtml = [0, 1, 2, 3, 4, 5].map(function (i) {
       return '<div class="list-input"><span class="list-no">' + (i + 1) + '</span><input type="text" data-reel-path="items.' + i + '" value="' + esc(items[i] || '') + '" placeholder="리스트 ' + (i + 1) + '"></div>';
     }).join('');
+    const bgPhotoChoices = P.REEL_BG_PHOTOS.map(function (p) {
+      return '<button type="button" class="choice' + ((r.bgKind === 'photo' && (r.bgPhoto || P.REEL_DEFAULT.bgPhoto) === p.id) ? ' is-active' : '') + '" data-reel="bgPhoto" data-value="' + p.id + '">' + esc(p.label) + '</button>';
+    }).join('');
     const bgChoices = P.REEL_BG_PRESETS.map(function (p) {
       return '<button type="button" class="choice' + ((r.bgKind === 'preset' && r.bgPreset === p.id) ? ' is-active' : '') + '" data-reel="bgPreset" data-value="' + p.id + '">' + esc(p.label) + '</button>';
     }).join('');
     const bgLabel = r.bgKind === 'image' ? ('내 사진 · ' + (r.bgImageName || '업로드한 사진'))
       : r.bgKind === 'video' ? ('내 영상 · ' + (r.bgVideoName || '업로드한 영상'))
-      : ('내장 · ' + bgPresetLabel(r.bgPreset));
+      : r.bgKind === 'photo' ? ('핀터 무드 사진 · ' + bgPhotoLabel(r.bgPhoto))
+      : ('내장 그라데이션 · ' + bgPresetLabel(r.bgPreset));
     const durationHtml = [6, 8, 10].map(function (d) {
       return '<button type="button" class="choice' + (Number(r.duration) === d ? ' is-active' : '') + '" data-reel="duration" data-value="' + d + '">' + d + '초</button>';
     }).join('');
@@ -1064,6 +1092,9 @@
 
     html +=
       '<div class="section-head small"><h2>배경</h2></div>' +
+      '<div class="subhead">핀터 무드 사진 (천천히 줌인)</div>' +
+      '<div class="choice-row">' + bgPhotoChoices + '</div>' +
+      '<div class="subhead">단색 그라데이션</div>' +
       '<div class="choice-row">' + bgChoices + '</div>' +
       '<div class="bg-upload-row">' +
         '<button class="btn btn-small btn-outline" type="button" data-action="pick-bg-image">배경 사진 올리기</button>' +
@@ -1104,6 +1135,7 @@
         else if (key === 'reveal') state.reel.reveal = val;
         else if (key === 'duration') state.reel.duration = Number(val);
         else if (key === 'bgPreset') { state.reel.bgKind = 'preset'; state.reel.bgPreset = val; state.reel.bgImage = null; state.reel.bgImageName = ''; stopReelVideo(); state.reel.bgVideoName = ''; }
+        else if (key === 'bgPhoto') { state.reel.bgKind = 'photo'; state.reel.bgPhoto = val; state.reel.bgImage = null; state.reel.bgImageName = ''; stopReelVideo(); state.reel.bgVideoName = ''; state.reel.bgPreset = 'green'; }
         afterReelChange(true);
         renderReelForm();
         return;
@@ -1116,7 +1148,8 @@
         else if (a === 'pick-bg-video') { const inp = document.getElementById('reelBgVideoInput'); inp.value = ''; inp.click(); }
         else if (a === 'clear-bg') {
           stopReelVideo();
-          state.reel.bgKind = 'preset'; state.reel.bgImage = null; state.reel.bgImageName = ''; state.reel.bgVideoName = '';
+          state.reel.bgKind = 'photo'; state.reel.bgPhoto = P.REEL_DEFAULT.bgPhoto; state.reel.bgPreset = P.REEL_DEFAULT.bgPreset;
+          state.reel.bgImage = null; state.reel.bgImageName = ''; state.reel.bgVideoName = '';
           afterReelChange(true);
           renderReelForm();
         }

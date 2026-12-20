@@ -130,7 +130,7 @@
     let drew = false;
     if (reel.bgKind === 'video' && assets.bgVideo && assets.bgVideo.readyState >= 2 && assets.bgVideo.videoWidth) {
       drew = drawMediaCover(ctx, assets.bgVideo, 0, 0, W, H, 0.5, 1);
-    } else if (reel.bgKind === 'image' && assets.bgImage && assets.bgImage.complete && assets.bgImage.naturalWidth) {
+    } else if ((reel.bgKind === 'image' || reel.bgKind === 'photo') && assets.bgImage && assets.bgImage.complete && assets.bgImage.naturalWidth) {
       const D = Math.max(1, reel.duration || 8);
       const zoom = 1.07 + 0.07 * clamp((t || 0) / D, 0, 1);
       drew = drawMediaCover(ctx, assets.bgImage, 0, 0, W, H, 0.5, zoom);

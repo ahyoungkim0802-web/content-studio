@@ -248,9 +248,17 @@
     { id: 'warm', label: '웜 브라운' }
   ];
 
+  /* 핀터 감성 무드 사진 배경 3종 (내장 · 천천히 줌인) */
+  const REEL_BG_PHOTOS = [
+    { id: 'study-lamp', label: '서재 스탠드', src: 'assets/bg/bg-study-lamp.jpg' },
+    { id: 'cafe-morning', label: '모던 카페', src: 'assets/bg/bg-cafe-morning.jpg' },
+    { id: 'library-mood', label: '클래식 서재', src: 'assets/bg/bg-library-mood.jpg' }
+  ];
+
   const REEL_DEFAULT = {
     style: 'mood',
-    bgKind: 'preset',
+    bgKind: 'photo',
+    bgPhoto: 'study-lamp',
     bgPreset: 'green',
     bgImage: null,
     bgImageName: '',
@@ -317,6 +325,7 @@
     TEMPLATES: TEMPLATES,
     REEL_PRESETS: REEL_PRESETS,
     REEL_BG_PRESETS: REEL_BG_PRESETS,
+    REEL_BG_PHOTOS: REEL_BG_PHOTOS,
     REEL_DEFAULT: REEL_DEFAULT,
     buildCaption: buildCaption,
     defaultProducts: defaultProducts,
