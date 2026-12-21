@@ -6,6 +6,33 @@
 - 진입점: `index.html`
 - 외부 의존성: 없음 (폰트·기본 이미지는 로컬 동봉, 인터넷 연결 불필요)
 
+---
+
+## v2 업데이트 — 🎬 드림팀 작업실 관제 대시보드 (2026-12-22)
+
+첫 화면(기본 탭)이 **입력 폼 없는 1화면 관제 대시보드**로 바뀌었습니다. 「🎬 AI 4인방 드림팀 작업실 세팅 가이드」의 흐름을 @ahyoung.notes 버전으로 옮긴 구조입니다. (기존 `카드뉴스 6` · `무드 릴스` 탭과 기능은 그대로 유지)
+
+- **상단 관제**: 전체 진행률(%) 게이지 + 단계 레일 `발주 → 릴레이 → AUTO G1 → AUTO G2 → 완료` + 상태(RUNNING/DONE/IDLE)
+- **2×2 인형 4명**: 도츠(GPT·Dots, 트렌드·리서치) / 클로드(Claude, 대본·화면·9:16 썸네일) / 뮤즈(Muse, 자막·편집) / 피클(Pickle 지휘관, G1·G2 최종 검수·드라이브 납품) — 둥실둥실 CSS 애니메이션, 상태·상세·개별 진행률
+- **원스톱 납품 세트 4종**: ① 완성 릴스 영상(웹 미리보기 mp4, 원본은 드라이브) ② 9:16 썸네일(1080×1920 PNG) ③ 공유용 가이드 요약(`guide.html`) ④ 인스타 캡션 · 스레드 본문 초안(원클릭 복사)
+- **최근 납품 이력**: `xmas-gift-v1` · `weekend-vlog-v5` · `auto-20261221`(카드뉴스) · `naesin-builder-tutorial-reel` · `mood-reels-2027-trend-v2` — 누르면 위 납품 세트 뷰가 그 세트로 바뀝니다
+- **실시간 폴링**: `data/dashboard.json` 을 읽어 `job.status === 'RUNNING'` 이면 **3초마다** 다시 불러와 새로고침 없이 갱신(완료 상태면 15초마다). 「지금 다시 불러오기」 버튼도 있음
+- **구글 드라이브 연동**: `00_orders`(발주서함) · `02_ready_to_post`(납품함) 폴더를 만들고 세트별 하위 폴더에 영상·썸네일·캡션·가이드를 올려 두었습니다 (대시보드의 드라이브 카드·「드라이브에서 열기 ↗」로 연결)
+  - `00_orders`: https://drive.google.com/drive/folders/1sStb_F2Uo4JLTNnavJqD-QpVZI5GYu0X
+  - `02_ready_to_post`: https://drive.google.com/drive/folders/1r9KzpjChIVqYFnlZzilP0gANINhxn3JD
+- **작업 상태 바꾸기**: `data/dashboard.json` 의 `job.status` · `progress` · `stage_index` · `roles[].progress` 를 고치고 `deploy/content-studio` 에 반영해 push 하면 열려 있는 대시보드가 자동으로 따라옵니다 (`work/content-studio-v2/make_dashboard.py` 로 생성).
+- **가이드 페이지**: `guide.html` — 작업 흐름·4인방·드라이브 폴더·세트별 제작 가이드 요약·원문(노션) 링크
+
+### v2 파일 추가
+- `js/dashboard.js` — 관제 대시보드 렌더 · 3초 폴링 · 복사 · 이력 전환
+- `data/dashboard.json` — 현재 작업·4인방·납품 세트 5종·드라이브 링크 데이터
+- `guide.html` — 드림팀 작업실 사용 가이드
+- `exports/previews/*.mp4` — 웹 미리보기용 540×960 (원본 1080×1920은 `exports/` 및 드라이브)
+- `exports/thumbs/*.png` — 9:16 썸네일 1080×1920 PNG
+- `_test/verify_v2.py` — v2 대시보드 검증(폴링·복사·이력·가이드·모바일)
+
+---
+
 ## 바로 쓰기
 
 1. 폴더에서 로컬 서버를 띄워 엽니다 (폰트 로드 때문에 `file://` 대신 http 권장).

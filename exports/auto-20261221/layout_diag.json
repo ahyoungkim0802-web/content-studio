@@ -1,0 +1,163 @@
+{
+  "cover": {
+    "titleLines": [
+      {
+        "text": "AI 시대, 14년 차 원장이",
+        "w": 843
+      },
+      {
+        "text": "시스템에 넘긴 3가지",
+        "w": 730
+      }
+    ],
+    "tH": 238,
+    "epW": 124,
+    "epOk": true,
+    "subLines": 2,
+    "subH": 122,
+    "quoteLines": 3,
+    "quoteH": 197,
+    "totalH": 734,
+    "avail": 875,
+    "fitsAt1": true
+  },
+  "cards": [
+    {
+      "titleLines": [
+        {
+          "text": "매일 단어 채점하고",
+          "w": 538
+        },
+        {
+          "text": "사탕·도장 챙기기",
+          "w": 480
+        }
+      ],
+      "bodyLines": [
+        {
+          "text": "매일 단어 시험을 채점하고 사탕·도장을 챙깁니다.",
+          "w": 738
+        },
+        {
+          "text": "그 일이 원장의 저녁을 가져갑니다. 이 일은 도구에 넘기고,",
+          "w": 867
+        },
+        {
+          "text": "남은 시간은 아이와 대화에 씁니다.",
+          "w": 518
+        }
+      ],
+      "titleH": 193,
+      "bodyH": 201,
+      "pointLines": 2,
+      "solH": 244,
+      "total": 440,
+      "available": 573,
+      "fitsAt1": true
+    },
+    {
+      "titleLines": [
+        {
+          "text": "퇴근 후 밤새",
+          "w": 348
+        },
+        {
+          "text": "변형문제 타이핑하기",
+          "w": 587
+        }
+      ],
+      "bodyLines": [
+        {
+          "text": "시험지와 워크시트를 만들려고 밤새 타이핑하면,",
+          "w": 719
+        },
+        {
+          "text": "아이를 볼 눈이 남지 않습니다. 초안은 클릭 한 번으로 뽑고,",
+          "w": 877
+        },
+        {
+          "text": "원장은 고르고 다듬는 일만 합니다.",
+          "w": 518
+        }
+      ],
+      "titleH": 193,
+      "bodyH": 201,
+      "pointLines": 2,
+      "solH": 244,
+      "total": 440,
+      "available": 573,
+      "fitsAt1": true
+    },
+    {
+      "titleLines": [
+        {
+          "text": "카톡으로 일일이",
+          "w": 460
+        },
+        {
+          "text": "묻고 또 답하기",
+          "w": 411
+        }
+      ],
+      "bodyLines": [
+        {
+          "text": "같은 진도, 같은 안내, 같은 요청을 카톡으로 주고받으면",
+          "w": 824
+        },
+        {
+          "text": "기억과 시간이 새어 나갑니다. 진도·안내·요청이 한 화면에",
+          "w": 857
+        },
+        {
+          "text": "남으면 소통은 확인으로 끝납니다.",
+          "w": 508
+        }
+      ],
+      "titleH": 193,
+      "bodyH": 201,
+      "pointLines": 2,
+      "solH": 244,
+      "total": 440,
+      "available": 573,
+      "fitsAt1": true
+    }
+  ],
+  "conclusion": {
+    "titleLines": [
+      {
+        "text": "그래서 원장은",
+        "w": 364
+      },
+      {
+        "text": "딱 하나만 지킵니다",
+        "w": 493
+      }
+    ],
+    "subLines": [
+      {
+        "text": "AI가 절대 대신할 수 없는 — 아이의 눈을 보고 묻는 질문과 사고의 깊이",
+        "w": 817
+      }
+    ],
+    "total": 244,
+    "available": 286,
+    "fitsAt1": true
+  },
+  "cta": {
+    "titleLines": [
+      {
+        "text": "우리 학원 시스템,",
+        "w": 495
+      },
+      {
+        "text": "지금 어디쯤일까요?",
+        "w": 563
+      }
+    ],
+    "titleH": 195,
+    "cardsTop": 449.56,
+    "cardsAvail": 652.44,
+    "titleOk": true,
+    "products": 2
+  }
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F0">
 <title>@ahyoung.notes 콘텐츠 스튜디오</title>
-<meta name="description" content="@ahyoung.notes 인스타그램 카드뉴스 6장과 무드 릴스 영상을 1분 만에 만드는 콘텐츠 스튜디오">
+<meta name="description" content="@ahyoung.notes 콘텐츠 스튜디오 — 드림팀 작업실 관제 대시보드 · 카드뉴스 6장 · 무드 릴스 빌더">
 <link rel="stylesheet" href="css/studio.css">
 </head>
 <body>
@@ -19,13 +19,14 @@
       <span class="brand-sub">CONTENT STUDIO</span>
     </div>
     <nav class="mode-switch" role="tablist" aria-label="모드 선택">
-      <button class="mode-btn is-active" data-mode="cards" role="tab" aria-selected="true" type="button">카드뉴스 <span class="mode-num">6</span></button>
+      <button class="mode-btn is-active" data-mode="studio" role="tab" aria-selected="true" type="button">드림팀</button>
+      <button class="mode-btn" data-mode="cards" role="tab" aria-selected="false" type="button">카드뉴스 <span class="mode-num">6</span></button>
       <button class="mode-btn" data-mode="reels" role="tab" aria-selected="false" type="button">무드 릴스</button>
     </nav>
   </div>
 </header>
 
-<div class="toolbar" id="cardToolbar">
+<div class="toolbar" id="cardToolbar" hidden>
   <div class="toolbar-inner">
     <span class="toolbar-label">템플릿</span>
     <div class="chip-rail" id="templateRail" role="group" aria-label="카드뉴스 템플릿"></div>
@@ -36,8 +37,65 @@
   </div>
 </div>
 
+<!-- ══════════════ 모드 0 · 드림팀 작업실 (관제 대시보드) ══════════════ -->
+<main class="studio" id="studioLayout" data-status="DONE" aria-label="드림팀 작업실">
+  <section class="console" id="consoleCard" aria-label="전체 진행률">
+    <div class="console-copy">
+      <div class="console-meta">
+        <span class="status-pill" id="jobStatusPill" data-status="DONE"><span class="live-dot" aria-hidden="true"></span><span id="jobStatusText">상태 확인 중</span></span>
+        <span class="console-updated" id="jobUpdated">최신 상태를 불러오는 중이에요…</span>
+      </div>
+      <h1 class="console-title" id="jobTitle">드림팀 작업실</h1>
+      <p class="console-brief" id="jobBrief">한 화면에서 진행률 · 4인방 · 납품 세트를 확인해요.</p>
+      <ol class="stage-rail" id="stageRail" aria-label="작업 단계"></ol>
+      <div class="console-tools">
+        <button class="text-btn" id="btnDashboardRefresh" type="button">지금 다시 불러오기</button>
+        <span class="poll-badge" id="pollBadge">자동 확인 준비 중</span>
+      </div>
+    </div>
+    <div class="console-gauge" id="consoleGauge" role="img" aria-label="전체 진행률">
+      <div class="gauge" id="gaugeRing"><span class="gauge-num"><b id="jobProgress">0</b><small>%</small></span></div>
+      <span class="gauge-label">전체 진행률</span>
+    </div>
+  </section>
+
+  <section class="team" aria-label="4인방 역할">
+    <div class="sec-head">
+      <h2>4인방 릴레이</h2>
+      <p>지휘관 피클이 4단계를 묶어 한 번에 납품해요.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <section class="delivery" aria-label="원스톱 납품 세트">
+    <div class="sec-head delivery-head">
+      <div>
+        <h2>원스톱 납품 세트</h2>
+        <p id="deliverySub">완성 영상 · 9:16 썸네일 · 가이드 요약 · 캡션 초안을 한 번에.</p>
+      </div>
+      <a class="btn btn-small btn-outline" id="deliveryDriveLink" href="#" target="_blank" rel="noopener">02_ready_to_post 열기 ↗</a>
+    </div>
+    <div class="delivery-grid" id="deliveryGrid"></div>
+  </section>
+
+  <section class="history" aria-label="최근 납품 이력">
+    <div class="sec-head">
+      <h2>최근 납품 이력</h2>
+      <p>누르면 그 세트를 위 납품 세트 뷰에서 그대로 열어요.</p>
+    </div>
+    <ul class="history-list" id="historyList"></ul>
+  </section>
+
+  <section class="drive-links" id="driveLinks" aria-label="드라이브 폴더"></section>
+
+  <footer class="studio-foot">
+    <a class="text-btn" href="guide.html">드림팀 작업실 사용 가이드 보기 →</a>
+    <a class="text-btn" id="notionGuideLink" href="https://flash-whale-c71.notion.site/AI-4-feat-43cda3d320df811f9ecedfc2e3a398e0" target="_blank" rel="noopener">원문 가이드(노션) ↗</a>
+  </footer>
+</main>
+
 <!-- ══════════════ 모드 A · 카드뉴스 ══════════════ -->
-<main class="layout" id="cardsLayout">
+<main class="layout" id="cardsLayout" hidden>
   <section class="preview-col" aria-label="카드뉴스 미리보기">
     <div class="preview-frame">
       <canvas id="cardCanvas" width="1080" height="1350" aria-label="카드뉴스 미리보기"></canvas>
@@ -105,5 +163,6 @@
 <script src="js/renderer.js"></script>
 <script src="js/reels.js"></script>
 <script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>

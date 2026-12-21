@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>드림팀 작업실 사용 가이드 · @ahyoung.notes 콘텐츠 스튜디오</title>
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-handle">@ahyoung.notes</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-sub">CONTENT STUDIO</span>
+    </div>
+    <a class="text-btn" href="index.html">← 드림팀 작업실</a>
+  </div>
+</header>
+
+<main class="guide-page">
+  <div class="guide-hero">
+    <span class="guide-kicker">DREAM TEAM WORKROOM · GUIDE</span>
+    <h1>🎬 드림팀 작업실 사용 가이드</h1>
+    <p>채팅 한 줄만 보내면 4인방이 릴레이로 만들고, <b>영상 + 9:16 썸네일 + 가이드 요약 + 캡션·스레드 초안</b>까지 한 세트로 납품합니다. 첫 화면은 입력 폼 없이 진행률·인형·산출물만 한눈에 보는 관제 대시보드예요.</p>
+  </div>
+
+  <h2 id="workflow" class="guide-anchor">1. 작업 흐름</h2>
+  <p>대시보드 상단 진행률 게이지와 단계 레일이 아래 5단계를 실시간으로 보여줍니다.</p>
+  <table class="guide-table">
+    <thead><tr><th>단계</th><th>하는 일</th><th>담당</th></tr></thead>
+    <tbody>
+      <tr><td><b>발주</b></td><td>아영 님이 채팅으로 한 줄 발주 (예: “크리스마스 선물포장 1탄 센스 있게”)</td><td>아영 님 → 피클</td></tr>
+      <tr><td><b>릴레이</b></td><td>1단계 트렌드·리서치 → 2단계 대본·화면·9:16 썸네일 → 3단계 자막·편집 → 4단계 최종 검수·납품</td><td>도츠 · 클로드 · 뮤즈 · 피클</td></tr>
+      <tr><td><b>AUTO G1</b></td><td>초안 검수 게이트 — 자막·컷·사실관계를 한 번 자동 점검하고 바로 수정</td><td>피클 지휘관</td></tr>
+      <tr><td><b>AUTO G2</b></td><td>최종 마감 게이트 — 스펙·오디오·표기 확인 후 납품 세트 완성</td><td>피클 지휘관</td></tr>
+      <tr><td><b>완료</b></td><td>드라이브 <code>02_ready_to_post</code>에 납품하고 대시보드에 세트가 등록됩니다</td><td>피클 지휘관</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="team" class="guide-anchor">2. 4인방 역할</h2>
+  <table class="guide-table">
+    <thead><tr><th>단계</th><th>인형</th><th>역할</th></tr></thead>
+    <tbody>
+      <tr><td>1단계</td><td><b>도츠</b> · GPT (Dots)</td><td>트렌드 · 리서치</td></tr>
+      <tr><td>2단계</td><td><b>클로드</b> · Claude</td><td>대본 · 화면 · 9:16 썸네일</td></tr>
+      <tr><td>3단계</td><td><b>뮤즈</b> · Muse</td><td>자막 · 편집</td></tr>
+      <tr><td>4단계</td><td><b>피클</b> · Pickle 지휘관</td><td>G1·G2 최종 검수 · 드라이브 납품</td></tr>
+    </tbody>
+  </table>
+  <p class="guide-meta">대시보드의 2×2 인형 카드는 작업 중이면 둥실둥실 빠르게, 완료면 초록 체크, 대기면 천천히 움직여요.</p>
+
+  <h2 id="drive" class="guide-anchor">3. 구글 드라이브 폴더</h2>
+  <p>연결된 Google Drive(<code>ahyoungkim0802@gmail.com</code>)에 두 폴더를 만들어 두었습니다.</p>
+  <table class="guide-table">
+    <thead><tr><th>폴더</th><th>이름</th><th>쓰임</th></tr></thead>
+    <tbody>
+      <tr><td><b>00_orders</b></td><td>발주서함</td><td>새 발주·기획 메모를 모아두는 곳</td></tr>
+      <tr><td><b>02_ready_to_post</b></td><td>납품함</td><td>완성 세트(영상·썸네일·캡션·가이드)가 쌓이는 곳</td></tr>
+    </tbody>
+  </table>
+  <div class="guide-links">
+    <a href="https://drive.google.com/drive/folders/1sStb_F2Uo4JLTNnavJqD-QpVZI5GYu0X" target="_blank" rel="noopener">00_orders 발주서함 열기 ↗</a>
+    <a href="https://drive.google.com/drive/folders/1r9KzpjChIVqYFnlZzilP0gANINhxn3JD" target="_blank" rel="noopener">02_ready_to_post 납품함 열기 ↗</a>
+  </div>
+
+  <h2 id="set" class="guide-anchor">4. 원스톱 납품 세트 4종</h2>
+  <ol>
+    <li><b>완성 릴스 영상 (MP4)</b> — 1080×1920 세로 · 인스타 릴스 규격</li>
+    <li><b>9:16 릴스 썸네일 (1080×1920 PNG)</b> — 커버에 그대로 쓰는 세로 이미지</li>
+    <li><b>공유용 가이드 요약</b> — 이 페이지의 「제작 가이드 요약」 (컨셉·컷·폰트·오디오)</li>
+    <li><b>스레드 · 인스타 본문 초안</b> — 대시보드에서 원클릭 복사</li>
+  </ol>
+
+  <h2 id="live" class="guide-anchor">5. 실시간으로 어떻게 바뀌나요?</h2>
+  <p>대시보드는 <code>data/dashboard.json</code>을 읽어요. <b>RUNNING</b> 상태면 <b>3초마다</b> 다시 불러와 새로고침 없이 단계·인형·진행률이 갱신되고, 완료 상태에서는 15초마다 조용히 확인합니다. 「지금 다시 불러오기」로 즉시 확인할 수도 있어요.</p>
+  <ul>
+    <li>작업 시작: <code>job.status</code>를 <code>RUNNING</code>, <code>progress</code>·<code>stage_index</code>·<code>roles[].progress</code>를 갱신</li>
+    <li>작업 완료: <code>status</code>를 <code>DONE</code>, <code>progress</code> 100, <code>stage_index</code> 4로 바꾸고 <code>sets</code>에 납품 세트를 추가</li>
+    <li>수정한 <code>dashboard.json</code>을 배포본(<code>content-studio</code>)에 올리면 열려 있는 화면이 곧바로 따라옵니다</li>
+  </ul>
+
+  <h2 id="sets" class="guide-anchor">6. 납품 세트별 제작 가이드 요약</h2>
+
+  <div class="guide-card guide-anchor" id="xmas-gift-v1">
+    <h3>🎄 크리스마스 선물포장 1탄 <span class="guide-meta">· 2026-12-21 · 릴스 33.1초</span></h3>
+    <p>«학원장이 선물 포장을 직접 한다고?» 어그로 훅으로 시작해 빨강 → 초록 → 리본 순서로 센스 있는 포장 팁을 위트 있게 풀어낸 33초 릴스.</p>
+    <ul class="d-points">
+      <li>13컷 · 컷당 2.4~3.9초 여유 컷 · 하드컷만</li>
+      <li>서울한강체 B 훅 타이틀 + Pretendard Bold 자막 + 교보손글씨 2025 손글씨 보조</li>
+      <li>따뜻한 홀리데이 인스트루멘털 + 포장지 바스락 소리 믹스</li>
+      <li>웜 에어리 그레이딩 + 필름 그레인 · 1080×1920 30fps</li>
+    </ul>
+    <div class="guide-links">
+      <a href="exports/previews/xmas-gift-v1.mp4" target="_blank" rel="noopener">완성 영상 열기 ↗</a>
+      <a href="exports/thumbs/xmas-gift-v1.png" target="_blank" rel="noopener">9:16 썸네일 열기 ↗</a>
+    </div>
+  </div>
+
+  <div class="guide-card guide-anchor" id="weekend-vlog-v5">
+    <h3>🎞️ 14년차 원장의 꽉 찬 주말 vlog <span class="guide-meta">· 2026-12-21 · 릴스 21.4초</span></h3>
+    <p>14년 차 원장의 주말을 타임스탬프(09:30 am → 10:15 pm)로 따라가는 21.4초 브이로그.</p>
+    <ul class="d-points">
+      <li>18컷 · 3단 세로 분할 3-grid 2구간(운동 3종 · 원장 모임 3종)</li>
+      <li>오프닝 3줄 타이틀(Jua) + 민트 타임스탬프 · 흰색 자막</li>
+      <li>모임·타인 얼굴 100% 블러 처리본만 사용</li>
+      <li>컷이 비트에 맞춰 떨어지는 밝은 홀리데이 인스트루멘털</li>
+    </ul>
+    <div class="guide-links">
+      <a href="exports/previews/weekend-vlog-v5.mp4" target="_blank" rel="noopener">완성 영상 열기 ↗</a>
+      <a href="exports/thumbs/weekend-vlog-v5.png" target="_blank" rel="noopener">9:16 썸네일 열기 ↗</a>
+    </div>
+  </div>
+
+  <div class="guide-card guide-anchor" id="auto-20261221">
+    <h3>📱 AI 시대, 14년 차 원장이 시스템에 넘긴 3가지 (2탄) <span class="guide-meta">· 2026-12-21 · 카드뉴스 6장</span></h3>
+    <p>AI 시대에 원장이 지킬 것 1가지와 시스템에 넘긴 운영 노가다 3가지를 담은 카드뉴스 6장(2탄).</p>
+    <ul class="d-points">
+      <li>표지 → 01·02·03 → 결론 → CTA 6장 캐러셀 · 1080×1350</li>
+      <li>오프화이트 · 딥그린 · 테라코타 에디토리얼 톤</li>
+      <li>캡션·해시태그 자동 완성본 포함</li>
+      <li>매일 08:00 아침 콘텐츠 발행 루틴 자동 산출물</li>
+    </ul>
+    <div class="guide-links">
+      <a href="exports/auto-20261221/slide_01.png" target="_blank" rel="noopener">1장 크게 열기 ↗</a>
+      <a href="exports/auto-20261221/caption.txt" target="_blank" rel="noopener">캡션 텍스트 열기 ↗</a>
+    </div>
+  </div>
+
+  <div class="guide-card guide-anchor" id="naesin-builder-tutorial-reel">
+    <h3>📝 클릭 한 번으로 영어 내신 변형문제 뽑는 법 <span class="guide-meta">· 2026-12-20 · 릴스 11.5초</span></h3>
+    <p>지문만 붙여넣으면 내신 변형문제 세트가 나오는 빌더를 11.5초 안에 보여주는 튜토리얼 릴스.</p>
+    <ul class="d-points">
+      <li>노란 포커스 강조 + 실제 앱 화면 + 시험지 PDF 결과 화면</li>
+      <li>핀터 감성 배경 · 1080×1920 30fps</li>
+      <li>「클릭 한 번으로」 — 실제 생성 시간 기준 사실 문구만 사용</li>
+    </ul>
+    <div class="guide-links">
+      <a href="exports/previews/naesin-builder-tutorial-reel.mp4" target="_blank" rel="noopener">완성 영상 열기 ↗</a>
+      <a href="exports/thumbs/naesin-builder-tutorial-reel.png" target="_blank" rel="noopener">9:16 썸네일 열기 ↗</a>
+    </div>
+  </div>
+
+  <div class="guide-card guide-anchor" id="mood-reels-2027-trend-v2">
+    <h3>🎬 2027년 살아남는 영어학원 기준 6가지 <span class="guide-meta">· 2026-12-20 · 무드 릴스 8.1초</span></h3>
+    <p>핀터 무드 사진 배경 위에 흰 박스 제목과 1~6번 번호 리스트가 차례로 떠오르는 8초 무드 릴스.</p>
+    <ul class="d-points">
+      <li>핀터 무드 사진(서재 스탠드) + 흰 박스 타이틀 + 번호 리스트</li>
+      <li>콘텐츠 스튜디오 「무드 릴스」 모드에서 생성</li>
+      <li>1080×1920 30fps · 8.1초 · 2.7MB</li>
+    </ul>
+    <div class="guide-links">
+      <a href="exports/previews/mood-reels-2027-trend-v2.mp4" target="_blank" rel="noopener">완성 영상 열기 ↗</a>
+      <a href="exports/thumbs/mood-reels-2027-trend-v2.png" target="_blank" rel="noopener">9:16 썸네일 열기 ↗</a>
+    </div>
+  </div>
+
+  <h2 id="original" class="guide-anchor">7. 원문 가이드</h2>
+  <p>이 작업실은 공유된 「🎬 AI 4인방 드림팀 작업실 세팅 가이드 (feat. 피클 지휘관)」의 흐름(발주 → 4인방 릴레이 → AUTO G1 → AUTO G2 → 완료, 00_orders / 02_ready_to_post, 4종 납품 세트)을 아영 님 브랜드에 맞게 옮긴 것입니다.</p>
+  <div class="guide-links">
+    <a href="https://flash-whale-c71.notion.site/AI-4-feat-43cda3d320df811f9ecedfc2e3a398e0" target="_blank" rel="noopener">원문 가이드(노션) 열기 ↗</a>
+    <a href="index.html">드림팀 작업실 대시보드로 돌아가기 →</a>
+  </div>
+</main>
+</body>
+</html>

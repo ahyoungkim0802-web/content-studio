@@ -11,7 +11,7 @@
   const TAB_LABELS = ['표지', '01', '02', '03', '결론', 'CTA', '캡션'];
 
   const state = {
-    mode: 'cards',
+    mode: 'studio',
     activeSlide: 0,
     activeTab: 0,
     templateId: 'ep1',
@@ -272,7 +272,7 @@
   function doSave() {
     try {
       const payload = {
-        v: 1, savedAt: Date.now(), mode: state.mode, activeSlide: state.activeSlide, activeTab: state.activeTab,
+        v: 2, savedAt: Date.now(), mode: state.mode, activeSlide: state.activeSlide, activeTab: state.activeTab,
         templateId: state.templateId, data: state.data, captionDirty: state.captionDirty, captionText: state.captionText,
         reel: Object.assign({}, state.reel, {
           bgKind: state.reel.bgKind === 'video' ? 'preset' : state.reel.bgKind,
@@ -328,7 +328,7 @@
 
   function defaultState() {
     const d = {
-      mode: 'cards', activeSlide: 0, activeTab: 0, templateId: P.TEMPLATES[0].id,
+      mode: 'studio', activeSlide: 0, activeTab: 0, templateId: P.TEMPLATES[0].id,
       data: normalizeCardData(clone(P.TEMPLATES[0].data)),
       captionDirty: false, captionText: P.buildCaption(P.TEMPLATES[0].data),
       reel: clone(P.REEL_DEFAULT), reelPresetId: 'trend'
@@ -341,7 +341,9 @@
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { saved = null; }
     if (saved && typeof saved === 'object') {
-      if (saved.mode === 'reels' || saved.mode === 'cards') d.mode = saved.mode;
+      if (saved.mode === 'reels' || saved.mode === 'cards' || saved.mode === 'studio') d.mode = saved.mode;
+      // v1(드림팀 작업실 이전) 저장본으로 돌아온 분은 첫 화면을 관제 대시보드로 보여준다
+      if (saved.v !== 2) d.mode = 'studio';
       if (Number.isInteger(saved.activeSlide)) d.activeSlide = Math.max(0, Math.min(5, saved.activeSlide));
       if (Number.isInteger(saved.activeTab)) d.activeTab = Math.max(0, Math.min(6, saved.activeTab));
       if (typeof saved.templateId === 'string') d.templateId = saved.templateId;
@@ -1291,6 +1293,8 @@
     document.getElementById('cardToolbar').hidden = mode !== 'cards';
     document.getElementById('cardsLayout').hidden = mode !== 'cards';
     document.getElementById('reelsLayout').hidden = mode !== 'reels';
+    var studioLayout = document.getElementById('studioLayout');
+    if (studioLayout) studioLayout.hidden = mode !== 'studio';
   }
   function setMode(mode) {
     if (state.mode === mode) return;
@@ -1303,7 +1307,7 @@
       preloadImages().then(function () { invalidateSlideCache(); reelNeedsDraw = true; });
       updateReelControls();
       startReelLoop();
-    } else {
+    } else if (mode === 'cards') {
       requestRender();
     }
     scheduleSave();

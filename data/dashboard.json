@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-22T00:12:52+09:00",
+  "poll_ms": 3000,
+  "idle_poll_ms": 15000,
+  "job": {
+    "id": "xmas-gift-v1",
+    "title": "크리스마스 선물포장 1탄",
+    "brief": "학원장이 선물 포장을 직접 한다고? — 어그로 훅 + 위트 자막 33초 릴스",
+    "status": "DONE",
+    "progress": 100,
+    "stages": [
+      "발주",
+      "릴레이",
+      "AUTO G1",
+      "AUTO G2",
+      "완료"
+    ],
+    "stage_index": 4,
+    "updated_label": "12.22 00:12",
+    "roles": [
+      {
+        "id": "dots",
+        "step": "1단계",
+        "name": "도츠",
+        "role": "트렌드 · 리서치",
+        "engine": "GPT (Dots)",
+        "status": "done",
+        "detail": "크리스마스 포장 트렌드·훅 키워드 정리",
+        "progress": 100
+      },
+      {
+        "id": "claude",
+        "step": "2단계",
+        "name": "클로드",
+        "role": "대본 · 화면 · 9:16 썸네일",
+        "engine": "Claude",
+        "status": "done",
+        "detail": "13컷 대본 + 어그로 훅 자막 + 9:16 썸네일",
+        "progress": 100
+      },
+      {
+        "id": "muse",
+        "step": "3단계",
+        "name": "뮤즈",
+        "role": "자막 · 편집",
+        "engine": "Muse",
+        "status": "done",
+        "detail": "최종 렌더·자막 검수 완료 (33.1초 · 992프레임)",
+        "progress": 100
+      },
+      {
+        "id": "pickle",
+        "step": "4단계",
+        "name": "피클",
+        "role": "지휘관 · G1/G2 최종 검수 · 드라이브 납품",
+        "engine": "Pickle",
+        "status": "done",
+        "detail": "AUTO G2 통과 → 02_ready_to_post 납품 완료",
+        "progress": 100
+      }
+    ]
+  },
+  "featured": "xmas-gift-v1",
+  "drive": {
+    "orders": {
+      "name": "00_orders",
+      "label": "발주서함",
+      "desc": "새 발주서·기획 메모를 모아두는 폴더",
+      "url": "https://drive.google.com/drive/folders/1sStb_F2Uo4JLTNnavJqD-QpVZI5GYu0X"
+    },
+    "ready": {
+      "name": "02_ready_to_post",
+      "label": "납품함",
+      "desc": "완성 세트(영상·썸네일·캡션·가이드)가 쌓이는 폴더",
+      "url": "https://drive.google.com/drive/folders/1r9KzpjChIVqYFnlZzilP0gANINhxn3JD"
+    }
+  },
+  "guide_url": "https://flash-whale-c71.notion.site/AI-4-feat-43cda3d320df811f9ecedfc2e3a398e0",
+  "sets": [
+    {
+      "id": "xmas-gift-v1",
+      "title": "크리스마스 선물포장 1탄",
+      "subtitle": "무슨 얘기 중이냐면.. 학원장이 선물 포장을 직접 한다고?",
+      "type": "reel",
+      "type_label": "릴스 · 33초",
+      "date": "2026-12-21",
+      "status": "done",
+      "status_label": "오늘 납품",
+      "video": {
+        "src": "exports/previews/xmas-gift-v1.mp4",
+        "original": "exports/xmas-gift-v1.mp4",
+        "poster": "exports/thumbs/xmas-gift-v1.png",
+        "duration": "33.1초",
+        "spec": "1080×1920 · 30fps · 96MB (웹 미리보기 540×960)"
+      },
+      "thumb": {
+        "src": "exports/thumbs/xmas-gift-v1.png",
+        "label": "1080×1920 PNG"
+      },
+      "guide": {
+        "href": "guide.html#xmas-gift-v1",
+        "summary": "«학원장이 선물 포장을 직접 한다고?» 어그로 훅으로 시작해 빨강 → 초록 → 리본 순서로 센스 있는 포장 팁을 위트 있게 풀어낸 33초 릴스.",
+        "points": [
+          "13컷 · 컷당 2.4~3.9초 여유 컷 · 하드컷만",
+          "서울한강체 B 훅 타이틀 + Pretendard Bold 자막 + 교보손글씨 2025 손글씨 보조",
+          "따뜻한 홀리데이 인스트루멘털 + 포장지 바스락 소리 믹스",
+          "웜 에어리 그레이딩 + 필름 그레인 · 1080×1920 30fps"
+        ]
+      },
+      "captions": {
+        "instagram": "학원장이 선물 포장을 직접 한다고?\n네, 합니다. (본업보다 진심)\n\n빨강 하나 넣고, 빵빵하게 채우고,\n초록에 리본 한 가닥 —\n선물은 포장까지가 선물이니까요 🎄\n\n크리스마스 선물포장 1탄, 2탄에서 계속 ✨\n\n#크리스마스선물포장 #선물포장팁 #선물포장 #원장님일상 #영어학원원장 #ahyoungnotes",
+        "thread": "학원장이 선물 포장을 직접 한다고?\n네, 합니다. (본업보다 진심)\n\n빨강 하나만 넣어도 반은 먹고 들어가고,\n빵빵하게 채우다 결국 초록까지 등장.\n하다 보면 현타 오는 자세도 나오지만… 다시 손이 갑니다.\n\n선물은 포장까지가 선물이니까요 🎄\n2탄에서 계속."
+      },
+      "drive_url": "https://drive.google.com/drive/folders/1bZ7gvRL2mwTfPIBP8jSnS8oaasBxtlPk"
+    },
+    {
+      "id": "weekend-vlog-v5",
+      "title": "14년차 원장의 꽉 찬 주말 vlog",
+      "subtitle": "feat. 운동부터 원장님 송년회까지 🤍 · 타임스탬프 09:30 am → 10:15 pm",
+      "type": "reel",
+      "type_label": "릴스 · 21초",
+      "date": "2026-12-21",
+      "status": "done",
+      "status_label": "납품 완료",
+      "video": {
+        "src": "exports/previews/weekend-vlog-v5.mp4",
+        "original": "exports/weekend-vlog-v5.mp4",
+        "poster": "exports/thumbs/weekend-vlog-v5.png",
+        "duration": "21.4초",
+        "spec": "1080×1920 · 30fps · 47MB (웹 미리보기 540×960)"
+      },
+      "thumb": {
+        "src": "exports/thumbs/weekend-vlog-v5.png",
+        "label": "1080×1920 PNG"
+      },
+      "guide": {
+        "href": "guide.html#weekend-vlog-v5",
+        "summary": "14년 차 원장의 주말을 타임스탬프(09:30 am → 10:15 pm)로 따라가는 21.4초 브이로그.",
+        "points": [
+          "18컷 · 3단 세로 분할 3-grid 2구간(운동 3종 · 원장 모임 3종)",
+          "오프닝 3줄 타이틀(Jua) + 민트 타임스탬프 · 흰색 자막",
+          "모임·타인 얼굴 100% 블러 처리본만 사용",
+          "컷이 비트에 맞춰 떨어지는 밝은 홀리데이 인스트루멘털"
+        ]
+      },
+      "captions": {
+        "instagram": "주말인데 평일보다 더 바쁜 워킹맘 여기 추가요 🙋‍♀️\n\n아침엔 살려고 헬스장 뛰고, 오후엔 원서 수업에 조금이라도 더 보태 보겠다고 강연 듣고, 집에 오면 그제야 진짜 출근(육아) 시작.\n\n그래도 아이 무대 한 번 보고, 같이 버티는 원장님들이랑 웃고 떠들다 보면 \"아 나 오늘도 잘 버텼네\" 싶더라고요.\n\n이번 주말도 각자 자리에서 애쓰신 워킹맘·원장님들, 우리 내일 월요일도 적당히, 또 잘 살아내 봐요 🤍\n\n#워킹맘 #워킹맘일상 #영어학원원장 #14년차원장 #주말브이로그 #육아출근 #원장일상 #주말로그 #워킹맘공감 #오늘도애썼다",
+        "thread": "주말인데 평일보다 더 바쁜 워킹맘 루틴 🎞️\n09:30 헬스장 → 01:20 강연 → 06:10 육아 출근 → 09:30 원장님들 송년회.\n\n아이 무대 한 번 보고, 같이 버티는 원장님들 만나 웃고 떠들면 \"아, 오늘도 잘 버텼네\" 싶어요.\n주말도 각자 자리에서 애쓰신 워킹맘·원장님들, 내일 월요일도 적당히 잘 살아내요 🤍"
+      },
+      "drive_url": "https://drive.google.com/drive/folders/12ptZWoJ0xZMV5Fi4Pg5wm219CCFs1QFy"
+    },
+    {
+      "id": "auto-20261221",
+      "title": "AI 시대, 14년 차 원장이 시스템에 넘긴 3가지 (2탄)",
+      "subtitle": "@ahyoung.notes 카드뉴스 6장 · 1080×1350 · 매일 08:00 발행 루틴",
+      "type": "cards",
+      "type_label": "카드뉴스 6장",
+      "date": "2026-12-21",
+      "status": "done",
+      "status_label": "납품 완료",
+      "video": null,
+      "slides": [
+        "exports/auto-20261221/slide_01.png",
+        "exports/auto-20261221/slide_02.png",
+        "exports/auto-20261221/slide_03.png",
+        "exports/auto-20261221/slide_04.png",
+        "exports/auto-20261221/slide_05.png",
+        "exports/auto-20261221/slide_06.png"
+      ],
+      "thumb": {
+        "src": "exports/auto-20261221/slide_01.png",
+        "label": "1080×1350 PNG"
+      },
+      "guide": {
+        "href": "guide.html#auto-20261221",
+        "summary": "AI 시대에 원장이 지킬 것 1가지와 시스템에 넘긴 운영 노가다 3가지를 담은 카드뉴스 6장(2탄).",
+        "points": [
+          "표지 → 01·02·03 → 결론 → CTA 6장 캐러셀 · 1080×1350",
+          "오프화이트 · 딥그린 · 테라코타 에디토리얼 톤",
+          "캡션·해시태그 자동 완성본 포함",
+          "매일 08:00 아침 콘텐츠 발행 루틴 자동 산출물"
+        ]
+      },
+      "captions": {
+        "instagram": "AI 시대, 14년 차 원장이 시스템에 넘긴 3가지 (2탄)\n\n정보와 지식은 이제 AI가 다 만들어줍니다.\n그런데 아이의 눈을 보고 묻는 질문, 사고의 깊이, 사람 냄새는\nAI가 만들 수 없다고 생각해요.\n\n그래서 원장이 직접 지킬 것 딱 하나 — 아이와의 대화, 문해력, 인문학적 사유.\n반복되는 운영 노가다 3가지는 시스템에 넘겼습니다.\n\n01. 매일 단어 채점하고 사탕·도장 챙기기\n매일 단어 시험을 채점하고 사탕·도장을 챙깁니다. 그 일이 원장의 저녁을 가져갑니다. 이 일은 도구에 넘기고, 남은 시간은 아이와 대화에 씁니다.\n→ 아이가 스스로 들어와 미션을 깨고 보상받는 구조 — 채점·도장은 도구가 챙깁니다.\n\n02. 퇴근 후 밤새 변형문제 타이핑하기\n시험지와 워크시트를 만들려고 밤새 타이핑하면, 아이를 볼 눈이 남지 않습니다. 초안은 클릭 한 번으로 뽑고, 원장은 고르고 다듬는 일만 합니다.\n→ 지문만 붙이면 시험지·워크시트 초안이 1분 만에 — 다듬는 건 원장의 판단입니다.\n\n03. 카톡으로 일일이 묻고 또 답하기\n같은 진도, 같은 안내, 같은 요청을 카톡으로 주고받으면 기억과 시간이 새어 나갑니다. 진도·안내·요청이 한 화면에 남으면 소통은 확인으로 끝납니다.\n→ 진도·안내·요청이 한 화면에 남는 시스템 — 강사도 학부모도 같은 화면을 봅니다.\n\n그래서 원장은 딱 하나만 지킵니다.\nAI가 절대 대신할 수 없는 — 아이의 눈을 보고 묻는 질문과 사고의 깊이.\n\n우리 학원 시스템, 지금 어디쯤일까요?\n프로필 링크(@ahyoung.notes)에서 무료 '원장 메이커'로 점검하고, 몬스터월드(오픈특가 월 19,000원)까지 바로 둘러보세요.\n\n우리 학원 시스템 점검할 때 꺼내 보시라고 저장해 둬요 📌\n\n▸ 원장 메이커 (무료) — 14년 차 노하우 미션으로 우리 학원 시스템 점검하기\n▸ 몬스터월드 (오픈특가 월 19,000원) — 14일 무료 체험으로 단어·보상 시스템 바로 도입\n\n🔗 litt.ly/eplenglish\n\n#영어원장 #학원운영 #학원시스템 #학원자동화 #AI시대 #문해력 #원장노트 #영어학원 #원장님 #학원경영 #교육사업 #원장메이커 #몬스터월드 #ahyoungnotes",
+        "thread": "AI 시대, 14년 차 원장이 시스템에 넘긴 3가지 (2탄)\n\n원장이 직접 지킬 것 딱 하나 — 아이와의 대화, 문해력, 인문학적 사유.\n시스템에 넘긴 3가지 — 단어 채점·도장 / 변형문제 초안 / 반복 전달.\n\n자세한 건 카드뉴스에서 👉 @ahyoung.notes"
+      },
+      "drive_url": "https://drive.google.com/drive/folders/1n_my6ZY6hOFoVBZefMQT8DEduRvB0xTd"
+    },
+    {
+      "id": "naesin-builder-tutorial-reel",
+      "title": "클릭 한 번으로 영어 내신 변형문제 뽑는 법",
+      "subtitle": "내신 변형문제 빌더 튜토리얼 · 노란 포커스 강조 + 실제 앱 화면",
+      "type": "reel",
+      "type_label": "릴스 · 11.5초",
+      "date": "2026-12-20",
+      "status": "done",
+      "status_label": "납품 완료",
+      "video": {
+        "src": "exports/previews/naesin-builder-tutorial-reel.mp4",
+        "original": "exports/naesin-builder-tutorial-reel.mp4",
+        "poster": "exports/thumbs/naesin-builder-tutorial-reel.png",
+        "duration": "11.5초",
+        "spec": "1080×1920 · 30fps · 9.2MB (웹 미리보기 540×960)"
+      },
+      "thumb": {
+        "src": "exports/thumbs/naesin-builder-tutorial-reel.png",
+        "label": "1080×1920 PNG"
+      },
+      "guide": {
+        "href": "guide.html#naesin-builder-tutorial-reel",
+        "summary": "지문만 붙여넣으면 내신 변형문제 세트가 나오는 빌더를 11.5초 안에 보여주는 튜토리얼 릴스.",
+        "points": [
+          "노란 포커스 강조 + 실제 앱 화면 + 시험지 PDF 결과 화면",
+          "핀터 감성 배경 · 1080×1920 30fps",
+          "「클릭 한 번으로」 — 실제 생성 시간 기준 사실 문구만 사용"
+        ]
+      },
+      "captions": {
+        "instagram": "시험 기간마다 변형문제 만드느라 밤새우시죠 🥲\n\n저도 14년 동안 영어학원 운영하면서 매번 문제 뽑는 게 제일 큰 일이라, 아예 직접 만들어서 쓰고 있는 방법 공유해요.\n\n1. 본문 지문 그대로 붙여넣기\n2. 학년만 고르고 [문제 만들기] 한 번\n3. 객관식(어법·어휘·빈칸·순서) + 서술형 10문항 + 정답·해설 PDF까지 한 번에 끝!\n\n직접 수정하고 인쇄하는 건 무제한 무료이고, 지금 프로필 링크에서 **1세트 무료 체험** 바로 써보실 수 있어요.\n\n👉 @ahyoung.notes 프로필 링크에서 바로 써보기\n\n#영어내신 #내신변형문제 #영어학원원장 #영어강사 #학원자동화 #변형문제제작 #ahyoungnotes",
+        "thread": "시험 기간마다 변형문제 만드느라 밤새우시죠 🥲\n14년 동안 직접 써오며 정리한 방법 공유합니다.\n\n1. 본문 지문 그대로 붙여넣기\n2. 학년만 고르고 [문제 만들기] 한 번\n3. 객관식(어법·어휘·빈칸·순서) + 서술형 10문항 + 정답·해설 PDF까지 한 번에\n\n직접 수정·인쇄는 무제한 무료. 프로필 링크에서 1세트 무료 체험."
+      },
+      "drive_url": "https://drive.google.com/drive/folders/1B52nmQ3Gl9xiB-w1Heh9f8nx3fz9o3SH"
+    },
+    {
+      "id": "mood-reels-2027-trend-v2",
+      "title": "2027년 살아남는 영어학원 기준 6가지",
+      "subtitle": "무드 리스트 릴스 · 핀터 서재 스탠드 배경",
+      "type": "reel",
+      "type_label": "무드 릴스 · 8초",
+      "date": "2026-12-20",
+      "status": "done",
+      "status_label": "납품 완료",
+      "video": {
+        "src": "exports/previews/mood-reels-2027-trend-v2.mp4",
+        "original": "exports/mood-reels-2027-trend-v2.mp4",
+        "poster": "exports/thumbs/mood-reels-2027-trend-v2.png",
+        "duration": "8.1초",
+        "spec": "1080×1920 · 30fps · 2.7MB (웹 미리보기 540×960)"
+      },
+      "thumb": {
+        "src": "exports/thumbs/mood-reels-2027-trend-v2.png",
+        "label": "1080×1920 PNG"
+      },
+      "guide": {
+        "href": "guide.html#mood-reels-2027-trend-v2",
+        "summary": "핀터 무드 사진 배경 위에 흰 박스 제목과 1~6번 번호 리스트가 차례로 떠오르는 8초 무드 릴스.",
+        "points": [
+          "핀터 무드 사진(서재 스탠드) + 흰 박스 타이틀 + 번호 리스트",
+          "콘텐츠 스튜디오 「무드 릴스」 모드에서 생성",
+          "1080×1920 30fps · 8.1초 · 2.7MB"
+        ]
+      },
+      "captions": {
+        "instagram": "2027년 살아남는 영어학원, 결국 '규모'가 아니라 '구조'입니다.\n\n14년 동안 현장에서 부딪히며 2개 캠퍼스를 운영하고 보니, 이제는 원생 수만 늘리는 학원보다 원장이 갈리지 않고도 알아서 굴러가는 학원이 끝까지 살아남더라고요.\n\n지금 당장 내 학원 시스템 한 번 점검해 보시고, 저희 학원에서 실제로 쓰는 자동화·보상 도구들은 프로필 링크에 모아뒀어요.\n\n👉 프로필 링크(@ahyoung.notes)에서 바로 확인하기\n\n#영어학원 #영어학원원장 #학원운영 #소형학원 #학원자동화 #원서학원 #ahyoungnotes",
+        "thread": "2027년 살아남는 영어학원 기준 6가지\n\n1. 30평대 이하 소형·고수익 구조\n2. 원장 혼자 수업해도 적자 안 나는 고정비\n3. 당장 원생 수보다 퇴원율 낮추는 관리\n4. 전단지 X, 동네 키워드·릴스 유입\n5. 알림장·숙제·보상 시스템 자동화\n6. 원장 1인이 아닌 '브랜드'로 남는 학원\n\n규모가 아니라 구조입니다."
+      },
+      "drive_url": "https://drive.google.com/drive/folders/1GueX8ooHOY4bCPDvaWsa7AUGxZ5oaeFV"
+    }
+  ]
+}
