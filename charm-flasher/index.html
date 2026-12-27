@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>몬스터 참 1호 · 원클릭 설치 — MONSTER WORLD AI Charm</title>
-<meta name="description" content="몬스터월드 AI 영어 다마고치 참 시제품 1호 펌웨어를 크롬·엣지에서 USB로 원클릭 설치하는 페이지" />
-<meta property="og:title" content="몬스터 참 1호 · 원클릭 설치" />
-<meta property="og:description" content="크롬에서 버튼 한 번으로 몬스터 참 1호 펌웨어를 USB로 설치합니다." />
+<title>몬스터 참 2호 · 원클릭 설치 — MONSTER WORLD Word Charm</title>
+<meta name="description" content="몬스터월드 단어 다마고치 참 2호(v2.0.0) 펌웨어를 크롬·엣지에서 USB로 원클릭 설치하는 페이지 — 고딕 폰트, 1~10단계 단어 100개, 간식 먹이기, 4단계 진화, 효과음" />
+<meta property="og:title" content="몬스터 참 2호 · 원클릭 설치" />
+<meta property="og:description" content="크롬에서 버튼 한 번으로 몬스터 참 2호 펌웨어(v2.0.0)를 USB로 설치합니다." />
 <meta property="og:image" content="img/og.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23190F3B'/%3E%3Ccircle cx='50' cy='54' r='24' fill='%23F2A65A'/%3E%3Ccircle cx='41' cy='50' r='4' fill='%23FFD35C'/%3E%3Ccircle cx='59' cy='50' r='4' fill='%23FFD35C'/%3E%3C/svg%3E" />
 <script type="module" src="./esp-web-tools/install-button.js"></script>
@@ -149,37 +149,38 @@
 
   <nav class="crumb">
     <a href="./">← 콘텐츠 스튜디오</a>
-    <span class="badge">MONSTER WORLD · <b>AI CHARM No.1</b></span>
+    <span class="badge">MONSTER WORLD · <b>WORD CHARM No.2</b></span>
   </nav>
 
   <header class="hero">
     <div>
-      <p class="kicker">MONSTER WORLD · AI 영어 다마고치 참</p>
-      <h1>몬스터 참 <em>1호</em><br />원클릭 설치</h1>
-      <p class="lead">크롬에서 버튼 한 번만 누르면, USB로 연결된 보드에 <b>몬스터 참 1호 시제품 펌웨어</b>가 바로 설치됩니다. 개발 툴 설치는 필요 없어요.</p>
+      <p class="kicker">MONSTER WORLD · 단어 다마고치 참 2호</p>
+      <h1>몬스터 참 <em>2호</em><br />원클릭 설치</h1>
+      <p class="lead">크롬에서 버튼 한 번만 누르면, USB로 연결된 보드에 <b>몬스터 참 2호(v2.0.0) 펌웨어</b>가 바로 설치됩니다. 굵고 선명한 고딕 폰트, 1~10단계 단어 100개, 간식 먹이기와 4단계 진화, 효과음까지 들어 있어요.</p>
       <ul class="specs">
         <li>Waveshare ESP32-S3-Touch-AMOLED-1.75</li>
         <li>466 × 466 원형 AMOLED</li>
-        <li>오프라인 동작 (Wi-Fi 불필요)</li>
-        <li>펌웨어 v1.0.0 · 540 KB</li>
+        <li>고딕 안티앨리어싱 폰트</li>
+        <li>1~10단계 · 단어 100개 내장</li>
+        <li>펌웨어 v2.0.0 · 1.1 MB</li>
       </ul>
     </div>
     <div class="showcase" aria-hidden="true">
-      <div class="dev sm s1"><span class="ring"><img src="img/screen-quiz.png" alt="" /></span></div>
+      <div class="dev sm s1"><span class="ring"><img src="img/screen-steps.png" alt="" /></span></div>
       <div class="dev big"><span class="ring"><img src="img/screen-home.png" alt="" /></span></div>
-      <div class="dev sm s2"><span class="ring"><img src="img/screen-chat.png" alt="" /></span></div>
+      <div class="dev sm s2"><span class="ring"><img src="img/screen-quiz.png" alt="" /></span></div>
     </div>
   </header>
 
   <section class="install-card" id="install">
     <div class="install-head">
-      <h2>몬스터 참 1호 설치하기</h2>
+      <h2>몬스터 참 2호 설치하기</h2>
       <span id="browser-pill" class="browser-pill">브라우저 확인 중…</span>
     </div>
     <p class="small">USB-C 케이블로 보드를 연결한 뒤 아래 버튼을 누르고, 열리는 포트 목록에서 보드를 선택하세요.</p>
 
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate" class="install-btn" id="install-btn"><span class="ico"></span>몬스터 참 1호 설치하기</button>
+      <button slot="activate" class="install-btn" id="install-btn"><span class="ico"></span>몬스터 참 2호 설치하기</button>
       <div slot="unsupported" class="unsupported-box">
         <b>이 브라우저에서는 USB 설치를 할 수 없어요.</b><br />
         맥·윈도우의 <b>크롬(Chrome)</b> 또는 <b>엣지(Edge)</b>에서 이 페이지를 다시 열어 주세요. (사파리·파이어폭스는 지원하지 않습니다)
@@ -195,7 +196,7 @@
     </div>
     <div class="warn">
       <span>⚠️</span>
-      <div><b>다시 설치하면 진행 상황(레벨·XP)이 처음으로 돌아가요.</b> 지금은 시제품 1호라 펌웨어를 새로 올릴 때마다 깨끗하게 초기화됩니다.</div>
+      <div><b>다시 설치하면 진행 상황(레벨·XP·간식·클리어한 단계)이 처음으로 돌아가요.</b> 지금은 시제품 2호라 펌웨어를 새로 올릴 때마다 깨끗하게 초기화됩니다.</div>
     </div>
   </section>
 
@@ -205,7 +206,7 @@
       <ol class="steps">
         <li><b>크롬(Chrome) 또는 엣지(Edge)로 이 페이지를 엽니다.</b><br /><span>맥·윈도우 모두 OK. 사파리·파이어폭스는 USB 설치를 지원하지 않아요.</span></li>
         <li><b>USB-C 케이블로 보드를 컴퓨터에 연결합니다.</b><br /><span>충전 전용이 아닌 <b>데이터 전송이 되는 케이블</b>이어야 해요.</span></li>
-        <li><b>[몬스터 참 1호 설치하기] 버튼을 누릅니다.</b><br /><span>포트 선택 창이 뜨면 연결된 보드를 고르세요. <kbd>USB JTAG/serial debug unit</kbd></span></li>
+        <li><b>[몬스터 참 2호 설치하기] 버튼을 누릅니다.</b><br /><span>포트 선택 창이 뜨면 연결된 보드를 고르세요. <kbd>USB JTAG/serial debug unit</kbd></span></li>
         <li><b>설치가 끝나면 보드가 자동으로 다시 켜집니다.</b><br /><span>화면에 <b>MONSTER WORLD</b> 스플래시 → 몬스터 다마고치 홈 화면이 차례로 나와요.</span></li>
         <li><b>포트가 안 보이거나 설치가 실패하면 → BOOT 버튼 팁</b><br /><span>보드의 <kbd>BOOT</kbd> 버튼을 누른 채로 USB를 꽂고, 2초 뒤 떼고 다시 시도해 보세요. 케이블·USB 포트를 바꿔 보는 것도 좋아요.</span></li>
       </ol>
@@ -215,24 +216,27 @@
       <section class="card">
         <h3><span class="dot" style="background:var(--sun)"></span>설치 후 이렇게 놀아요</h3>
         <ul class="ctrl">
-          <li><span class="k">WORD QUIZ</span><span class="v">핵심 영어 단어·표현 25개 퀴즈. 2개 보기 중 고르면 몬스터가 점프하며 좋아해요. 맞히면 <b>+15 XP</b> (두 번째 기회 <b>+8 XP</b>).</span></li>
-          <li><span class="k">AI CHAT</span><span class="v">화면을 톡 누르면 몬스터가 오늘의 영어 한마디를 걸어요. 답을 고르면 대화가 이어져요. 한 턴마다 <b>+5 XP</b>.</span></li>
-          <li><span class="k">몬스터 톡톡</span><span class="v">홈 화면 몬스터를 톡 누르면 하트가 팡팡 터지며 표정이 변해요.</span></li>
-          <li><span class="k">LV.1 EGG → LV.3</span><span class="v">XP 40에서 알이 깨져 <b>FLAMY</b>로, 130에서 <b>LEGEND FLAMY</b>로 진화! <small>상단 레벨 배지를 3번 톡톡 누르면 진행이 초기화돼요.</small></span></li>
+          <li><span class="k">단어 학습</span><span class="v"><b>1~10단계 · 단어 10개씩 100개</b>. 처음엔 <b>1단계만</b> 열려 있고, 10개를 모두 맞혀 클리어하면 <b>STAGE CLEAR!</b> 와 함께 다음 단계가 열려요. 맞히면 <b>+10 XP · 간식 +2</b>(두 번째 기회 +5 XP · 간식 +1), 클리어 보너스 <b>+20 XP · 간식 +5</b>. <small>클리어한 단계는 언제든 다시 복습할 수 있어요.</small></span></li>
+          <li><span class="k">밥 주기</span><span class="v">퀴즈로 모은 간식(열매)을 몬스터에게 먹여요. 냠냠! 하며 <b>포만감·기분</b>이 쑥 올라가요. <small>버튼 옆 배지가 남은 간식 개수예요.</small></span></li>
+          <li><span class="k">몬스터 톡톡</span><span class="v">홈 화면 몬스터를 쓰다듬으면 하트가 팡팡, <b>기분</b>이 올라가고 대답해요.</span></li>
+          <li><span class="k">사과 · 하트 게이지</span><span class="v">상단의 <b>사과(포만감)</b>와 <b>하트(기분)</b> 게이지를 지켜봐요. 배고프면 울상, 심심하면 졸린 표정이 돼요.</span></li>
+          <li><span class="k">LV.1 → LV.4</span><span class="v">XP 80에서 <b>BABY</b>, 220에서 <b>FLAMY</b>, 480에서 <b>LEGEND</b>로 진화! 다음 진화까지 남은 XP도 알려줘요. <small>상단 레벨 배지를 3번 톡톡 누르면 진행이 초기화돼요.</small></span></li>
+          <li><span class="k">소리</span><span class="v">터치음, 정답 딩동댕, 오답음, 레벨업·클리어 팡파르가 나요. <small>보드에 스피커가 없으니 아래 <b>MX1.25 2P 스피커 단자</b>에 스피커를 연결해야 들려요.</small></span></li>
         </ul>
       </section>
       <section class="card">
         <h3><span class="dot" style="background:var(--lilac)"></span>자주 묻는 것</h3>
         <details class="faq"><summary>포트 목록에 보드가 안 보여요</summary><p>① BOOT 버튼을 누른 채 USB를 꽂았다가 2초 뒤 떼어 보세요. (다운로드 모드) ② 데이터 케이블인지 확인하세요. ③ 다른 USB 포트(허브 거치 말고)에 꽂아 보세요.</p></details>
         <details class="faq"><summary>설치는 됐는데 화면이 안 켜져요</summary><p>USB를 뽑고 보드의 <kbd>PWR</kbd> 버튼을 한 번 눌러 다시 켜 주세요. 배터리가 없다면 USB 전원만으로도 동작합니다. 그래도 안 되면 다시 설치하면서 <b>Erase device</b>를 체크해 보세요.</p></details>
-        <details class="faq"><summary>Wi-Fi나 인터넷이 필요한가요?</summary><p>아니요. 시제품 1호는 <b>완전 오프라인</b>으로 동작해요. 단어 25개와 AI 대화 시나리오가 보드 안에 들어 있어요. (Wi-Fi·실제 AI 음성 대화는 2단계에서 확장)</p></details>
-        <details class="faq"><summary>꼈다 다시 켜도 레벨이 유지되나요?</summary><p>네. 진행도(XP·정답 수)는 보드 내부 저장소(NVS)에 저장돼요. 다시 설치(Erase)할 때만 초기화됩니다.</p></details>
+        <details class="faq"><summary>소리가 안 들려요</summary><p>이 보드는 <b>스피커가 내장되어 있지 않아요</b>. 보드의 <b>MX1.25 2P SPK 단자</b>에 스피커를 연결하면 터치음·정답음·레벨업 팡파르가 들려요. 스피커가 없어도 게임은 그대로 동작합니다.</p></details>
+        <details class="faq"><summary>Wi-Fi나 인터넷이 필요한가요?</summary><p>아니요. 단어 100개(1~10단계 × 10개)와 효과음이 보드 안에 들어 있어 <b>완전 오프라인</b>으로 동작해요. 몬스터월드 단어장·XP 연동은 USB 시리얼 프로토콜(<code>MW?</code> 등)로 준비되어 있어요.</p></details>
+        <details class="faq"><summary>꼈다 다시 켜도 유지되나요?</summary><p>네. XP·간식·포만감·기분·클리어한 단계가 보드 내부 저장소(NVS)에 저장돼요. 다시 설치(Erase)할 때만 초기화됩니다.</p></details>
       </section>
     </div>
   </div>
 
   <footer>
-    <span>MONSTER WORLD · AI Charm No.1 시제품 펌웨어 <code>v1.0.0</code> · ESP32-S3 · 16MB flash · 8MB PSRAM</span>
+    <span>MONSTER WORLD · Word Charm No.2 시제품 펌웨어 <code>v2.0.0</code> · ESP32-S3 · 16MB flash · 8MB PSRAM</span>
     <span>설치 도구: ESP Web Tools 10.5.2 (Web Serial)</span>
   </footer>
 </div>
