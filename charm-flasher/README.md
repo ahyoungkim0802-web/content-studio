@@ -20,7 +20,7 @@ Waveshare **ESP32-S3-Touch-AMOLED-1.75 / 1.75C** (ESP32-S3R8 · 16MB Flash · 8M
 - 버전: **3.0.0** · 이름: `몬스터 참 3호 Vocabulary Workshop (MONSTER WORLD Word Charm)`
 - 빌드: Arduino-ESP32 core 3.3.10 · `esp32:esp32:esp32s3` · Flash 16MB(QIO) · Partition `app3M_fat9M_16MB` · PSRAM OPI · USB CDC On Boot
 - 펌웨어 크기: **1,201,504 bytes** (app, 스케치 1,201,358 B / 38%) · bootloader 19,984 · partitions 3,072 · boot_app0 8,192
-- SHA256: `firmware.bin` `9374dedfbdd0c61be16b4156840ad74f221c4a8f9d2c0c930f5bb4ad0c599ae0` · `bootloader.bin` `b41be55a…` · `partitions.bin` `ace02503…` · `boot_app0.bin` `f94c5d78…`
+- SHA256: `firmware.bin` `f9ee11739e673973ae88a97c0e886a4fd6cb221c0d34a79acf11005316f8808e` · `bootloader.bin` `b41be55a…` · `partitions.bin` `ace02503…` · `boot_app0.bin` `f94c5d78…`
 
 ## v3.0.0 변경점
 
