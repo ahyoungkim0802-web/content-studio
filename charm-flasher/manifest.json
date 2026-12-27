@@ -1,6 +1,6 @@
 {
-  "name": "몬스터 참 3호 Vocabulary Workshop (MONSTER WORLD Word Charm)",
-  "version": "3.0.0",
+  "name": "Wordie — 영영 어휘 다마고치 (MONSTER WORLD Edition)",
+  "version": "3.0.1",
   "new_install_prompt_erase": true,
   "builds": [
     {
