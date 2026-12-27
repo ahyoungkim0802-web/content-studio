@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>몬스터 참 1호 · 원클릭 설치 — MONSTER WORLD AI Charm</title>
+<meta name="description" content="몬스터월드 AI 영어 다마고치 참 시제품 1호 펌웨어를 크롬·엣지에서 USB로 원클릭 설치하는 페이지" />
+<meta property="og:title" content="몬스터 참 1호 · 원클릭 설치" />
+<meta property="og:description" content="크롬에서 버튼 한 번으로 몬스터 참 1호 펌웨어를 USB로 설치합니다." />
+<meta property="og:image" content="img/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23190F3B'/%3E%3Ccircle cx='50' cy='54' r='24' fill='%23F2A65A'/%3E%3Ccircle cx='41' cy='50' r='4' fill='%23FFD35C'/%3E%3Ccircle cx='59' cy='50' r='4' fill='%23FFD35C'/%3E%3C/svg%3E" />
+<script type="module" src="./esp-web-tools/install-button.js"></script>
+<style>
+  :root {
+    --bg: #120a2a;
+    --bg2: #1d1245;
+    --card: rgba(35, 22, 78, .82);
+    --line: rgba(184, 167, 232, .22);
+    --cream: #fff3dc;
+    --mint: #95e0cb;
+    --mint-d: #63c2ac;
+    --sun: #ffd35c;
+    --sun-d: #db9f36;
+    --coral: #ff7a6b;
+    --pink: #ff8fa6;
+    --lilac: #b8a7e8;
+    --ink: #2b1b3a;
+    --muted: #a79cd6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1100px 620px at 50% -8%, #3a2172 0%, #22144f 36%, #150d33 70%, #0f0924 100%);
+    color: var(--cream);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; opacity: .8;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #d9d2ff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 82% 12%, #b9adf5 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 72%, #9f92e6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 70% 64%, #ffe8ac 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 42%, #cfc5ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 46%, #9c8fe0 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 88%, #c3b8ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 40% 8%, #ffe8ac 50%, transparent 51%);
+  }
+  .wrap { position: relative; max-width: 980px; margin: 0 auto; padding: 28px 20px 72px; }
+  .crumb { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb a:hover { color: var(--cream); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(18, 10, 42, .5); font-size: 12px; letter-spacing: .02em; color: var(--lilac); }
+  .badge b { color: var(--mint); font-weight: 700; }
+
+  header.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 26px; align-items: center; margin-top: 26px; }
+  @media (max-width: 820px) { header.hero { grid-template-columns: 1fr; gap: 8px; } }
+  .kicker { font-size: 13px; letter-spacing: .14em; color: var(--mint); font-weight: 700; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18; margin: 0 0 12px; letter-spacing: -.02em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--sun); }
+  .lead { color: #d8cff7; font-size: 16px; margin: 0 0 18px; max-width: 46ch; }
+  .specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .specs li { font-size: 12.5px; padding: 5px 10px; border-radius: 10px; background: rgba(149, 224, 203, .1); color: #cdeee5; border: 1px solid rgba(149, 224, 203, .22); }
+
+  .showcase { position: relative; height: 380px; }
+  .showcase .dev { position: absolute; border-radius: 50%; filter: drop-shadow(0 22px 40px rgba(0,0,0,.55)); }
+  .showcase .dev .ring { display: block; width: 100%; height: 100%; border-radius: 50%; border: 10px solid #2b1b52;
+    box-shadow: inset 0 0 0 2px #6f52c4, 0 0 0 2px #12092b, 0 0 46px rgba(149, 224, 203, .16); overflow: hidden; background: #150c31; }
+  .showcase .dev img { width: 100%; height: 100%; display: block; }
+  .showcase .big { width: 300px; height: 300px; left: 50%; top: 40px; transform: translateX(-50%); }
+  .showcase .sm { width: 150px; height: 150px; }
+  .showcase .s1 { left: -4px; top: 8px; transform: rotate(-7deg); }
+  .showcase .s2 { right: -2px; bottom: 4px; transform: rotate(6deg); }
+  @media (max-width: 820px) { .showcase { height: 330px; margin-top: 12px; } .showcase .big { width: 250px; height: 250px; top: 34px; } .showcase .sm { width: 120px; height: 120px; } }
+
+  .install-card { margin-top: 30px; border-radius: 28px; padding: 26px 24px 22px;
+    background: linear-gradient(180deg, rgba(50, 32, 108, .92), rgba(30, 19, 66, .92));
+    border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(7, 3, 22, .55); }
+  .install-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .install-head h2 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+  .install-card p.small { color: var(--muted); font-size: 13.5px; margin: 2px 0 18px; }
+
+  esp-web-install-button { display: block; }
+  .install-btn {
+    appearance: none; cursor: pointer; width: 100%; border: 0; border-radius: 999px;
+    padding: 19px 26px 16px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; color: var(--ink);
+    font-family: inherit;
+    background: linear-gradient(180deg, #ffe08a 0%, #ffd35c 55%, #f5bf3f 100%);
+    box-shadow: 0 7px 0 #b07a1f, 0 18px 36px rgba(255, 211, 92, .22);
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .install-btn:hover { filter: brightness(1.04); }
+  .install-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 #b07a1f, 0 8px 18px rgba(255, 211, 92, .18); }
+  .install-btn .ico { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #2b1b3a; margin-right: 10px; transform: translateY(-1px); }
+  .install-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .install-note code { color: var(--mint); background: rgba(149,224,203,.1); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+  .warn { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px;
+    background: rgba(255, 122, 107, .1); border: 1px solid rgba(255, 122, 107, .32); color: #ffd4cd; font-size: 13.5px; }
+  .warn b { color: #ffb7ab; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+  .card h3 { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--mint); transform: rotate(45deg); }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { position: relative; padding: 0 0 16px 46px; counter-increment: s; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--ink); background: var(--mint); box-shadow: 0 3px 0 var(--mint-d); }
+  ol.steps li b { color: var(--cream); }
+  ol.steps li span { color: #cfc5f2; font-size: 14.5px; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: rgba(184, 167, 232, .14); border: 1px solid var(--line); border-radius: 7px; padding: 1px 7px; color: var(--cream); white-space: nowrap; }
+
+  ul.ctrl { margin: 0; padding: 0; list-style: none; }
+  ul.ctrl li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px dashed rgba(184, 167, 232, .18); }
+  ul.ctrl li:first-child { border-top: 0; padding-top: 0; }
+  ul.ctrl .k { flex: 0 0 auto; min-width: 112px; font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--sun); border-radius: 10px; padding: 3px 9px; height: fit-content; text-align: center; }
+  ul.ctrl li:nth-child(2) .k { background: var(--mint); }
+  ul.ctrl li:nth-child(3) .k { background: var(--lilac); }
+  ul.ctrl li:nth-child(4) .k { background: var(--pink); }
+  ul.ctrl .v { font-size: 14.5px; color: #ddd4fa; }
+  ul.ctrl .v small { display: block; color: var(--muted); font-size: 12.5px; }
+
+  details.faq { border-top: 1px solid var(--line); padding: 12px 0; }
+  details.faq:first-of-type { border-top: 0; }
+  details.faq summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  details.faq summary::after { content: "+"; color: var(--mint); font-weight: 800; }
+  details.faq[open] summary::after { content: "–"; }
+  details.faq p { margin: 8px 0 2px; color: #cfc5f2; font-size: 14px; }
+
+  footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer code { color: var(--lilac); }
+  .unsupported-box { padding: 16px 18px; border-radius: 16px; background: rgba(255, 122, 107, .12); border: 1px solid rgba(255, 122, 107, .35); color: #ffd4cd; font-size: 14.5px; }
+  .unsupported-box b { color: var(--cream); }
+  .browser-pill { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .browser-pill.ok { color: var(--mint); border-color: rgba(149, 224, 203, .4); }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="./">← 콘텐츠 스튜디오</a>
+    <span class="badge">MONSTER WORLD · <b>AI CHARM No.1</b></span>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">MONSTER WORLD · AI 영어 다마고치 참</p>
+      <h1>몬스터 참 <em>1호</em><br />원클릭 설치</h1>
+      <p class="lead">크롬에서 버튼 한 번만 누르면, USB로 연결된 보드에 <b>몬스터 참 1호 시제품 펌웨어</b>가 바로 설치됩니다. 개발 툴 설치는 필요 없어요.</p>
+      <ul class="specs">
+        <li>Waveshare ESP32-S3-Touch-AMOLED-1.75</li>
+        <li>466 × 466 원형 AMOLED</li>
+        <li>오프라인 동작 (Wi-Fi 불필요)</li>
+        <li>펌웨어 v1.0.0 · 539 KB</li>
+      </ul>
+    </div>
+    <div class="showcase" aria-hidden="true">
+      <div class="dev sm s1"><span class="ring"><img src="img/screen-quiz.png" alt="" /></span></div>
+      <div class="dev big"><span class="ring"><img src="img/screen-home.png" alt="" /></span></div>
+      <div class="dev sm s2"><span class="ring"><img src="img/screen-chat.png" alt="" /></span></div>
+    </div>
+  </header>
+
+  <section class="install-card" id="install">
+    <div class="install-head">
+      <h2>몬스터 참 1호 설치하기</h2>
+      <span id="browser-pill" class="browser-pill">브라우저 확인 중…</span>
+    </div>
+    <p class="small">USB-C 케이블로 보드를 연결한 뒤 아래 버튼을 누르고, 열리는 포트 목록에서 보드를 선택하세요.</p>
+
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" class="install-btn" id="install-btn"><span class="ico"></span>몬스터 참 1호 설치하기</button>
+      <div slot="unsupported" class="unsupported-box">
+        <b>이 브라우저에서는 USB 설치를 할 수 없어요.</b><br />
+        맥·윈도우의 <b>크롬(Chrome)</b> 또는 <b>엣지(Edge)</b>에서 이 페이지를 다시 열어 주세요. (사파리·파이어폭스는 지원하지 않습니다)
+      </div>
+      <div slot="notsupported" class="unsupported-box">
+        <b>지금 주소에서는 USB 연결을 쓸 수 없어요.</b><br />
+        페이지 주소가 <code>https://</code>로 시작하는지 확인해 주세요.
+      </div>
+    </esp-web-install-button>
+
+    <div class="install-note">
+      연결 후 보이는 포트 이름은 보통 <code>USB JTAG/serial debug unit</code> 이에요. 설치 중 <b>Erase device</b>(기기 지우기) 체크박스가 보이면 <b>체크한 채로</b> 진행해 주세요.
+    </div>
+    <div class="warn">
+      <span>⚠️</span>
+      <div><b>다시 설치하면 진행 상황(레벨·XP)이 처음으로 돌아가요.</b> 지금은 시제품 1호라 펌웨어를 새로 올릴 때마다 깨끗하게 초기화됩니다.</div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h3><span class="dot"></span>이 순서대로 하면 돼요</h3>
+      <ol class="steps">
+        <li><b>크롬(Chrome) 또는 엣지(Edge)로 이 페이지를 엽니다.</b><br /><span>맥·윈도우 모두 OK. 사파리·파이어폭스는 USB 설치를 지원하지 않아요.</span></li>
+        <li><b>USB-C 케이블로 보드를 컴퓨터에 연결합니다.</b><br /><span>충전 전용이 아닌 <b>데이터 전송이 되는 케이블</b>이어야 해요.</span></li>
+        <li><b>[몬스터 참 1호 설치하기] 버튼을 누릅니다.</b><br /><span>포트 선택 창이 뜨면 연결된 보드를 고르세요. <kbd>USB JTAG/serial debug unit</kbd></span></li>
+        <li><b>설치가 끝나면 보드가 자동으로 다시 켜집니다.</b><br /><span>화면에 <b>MONSTER WORLD</b> 스플래시 → 몬스터 다마고치 홈 화면이 차례로 나와요.</span></li>
+        <li><b>포트가 안 보이거나 설치가 실패하면 → BOOT 버튼 팁</b><br /><span>보드의 <kbd>BOOT</kbd> 버튼을 누른 채로 USB를 꽂고, 2초 뒤 떼고 다시 시도해 보세요. 케이블·USB 포트를 바꿔 보는 것도 좋아요.</span></li>
+      </ol>
+    </section>
+
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <section class="card">
+        <h3><span class="dot" style="background:var(--sun)"></span>설치 후 이렇게 놀아요</h3>
+        <ul class="ctrl">
+          <li><span class="k">WORD QUIZ</span><span class="v">핵심 영어 단어·표현 25개 퀴즈. 2개 보기 중 고르면 몬스터가 점프하며 좋아해요. 맞히면 <b>+15 XP</b> (두 번째 기회 <b>+8 XP</b>).</span></li>
+          <li><span class="k">AI CHAT</span><span class="v">화면을 톡 누르면 몬스터가 오늘의 영어 한마디를 걸어요. 답을 고르면 대화가 이어져요. 한 턴마다 <b>+5 XP</b>.</span></li>
+          <li><span class="k">몬스터 톡톡</span><span class="v">홈 화면 몬스터를 톡 누르면 하트가 팡팡 터지며 표정이 변해요.</span></li>
+          <li><span class="k">LV.1 EGG → LV.3</span><span class="v">XP 40에서 알이 깨져 <b>FLAMY</b>로, 130에서 <b>LEGEND FLAMY</b>로 진화! <small>상단 레벨 배지를 3번 톡톡 누르면 진행이 초기화돼요.</small></span></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3><span class="dot" style="background:var(--lilac)"></span>자주 묻는 것</h3>
+        <details class="faq"><summary>포트 목록에 보드가 안 보여요</summary><p>① BOOT 버튼을 누른 채 USB를 꽂았다가 2초 뒤 떼어 보세요. (다운로드 모드) ② 데이터 케이블인지 확인하세요. ③ 다른 USB 포트(허브 거치 말고)에 꽂아 보세요.</p></details>
+        <details class="faq"><summary>설치는 됐는데 화면이 안 켜져요</summary><p>USB를 뽑고 보드의 <kbd>PWR</kbd> 버튼을 한 번 눌러 다시 켜 주세요. 배터리가 없다면 USB 전원만으로도 동작합니다. 그래도 안 되면 다시 설치하면서 <b>Erase device</b>를 체크해 보세요.</p></details>
+        <details class="faq"><summary>Wi-Fi나 인터넷이 필요한가요?</summary><p>아니요. 시제품 1호는 <b>완전 오프라인</b>으로 동작해요. 단어 25개와 AI 대화 시나리오가 보드 안에 들어 있어요. (Wi-Fi·실제 AI 음성 대화는 2단계에서 확장)</p></details>
+        <details class="faq"><summary>꼈다 다시 켜도 레벨이 유지되나요?</summary><p>네. 진행도(XP·정답 수)는 보드 내부 저장소(NVS)에 저장돼요. 다시 설치(Erase)할 때만 초기화됩니다.</p></details>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>MONSTER WORLD · AI Charm No.1 시제품 펌웨어 <code>v1.0.0</code> · ESP32-S3 · 16MB flash · 8MB PSRAM</span>
+    <span>설치 도구: ESP Web Tools 10.5.2 (Web Serial)</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var pill = document.getElementById('browser-pill');
+    var ua = navigator.userAgent;
+    var isChromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox\//.test(ua);
+    var secure = window.isSecureContext;
+    var hasSerial = 'serial' in navigator;
+    if (hasSerial && isChromium) {
+      pill.textContent = '✓ 설치 가능한 브라우저예요';
+      pill.classList.add('ok');
+    } else if (!secure) {
+      pill.textContent = 'https 주소에서 열어 주세요';
+    } else {
+      pill.textContent = '크롬·엣지에서 열어 주세요';
+    }
+  })();
+</script>
+</body>
+</html>
