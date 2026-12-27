@@ -18,7 +18,7 @@ Waveshare **ESP32-S3-Touch-AMOLED-1.75** (ESP32-S3R8 · 16MB Flash · 8MB OPI PS
 
 - 빌드: Arduino-ESP32 core 3.3.10 · `esp32:esp32:esp32s3` · Flash 16MB(QIO) · Partition `app3M_fat9M_16MB` · PSRAM OPI · USB CDC On Boot
 - 파티션: nvs 0x9000(20K) · otadata 0xe000(8K) · app0 0x10000(3MB) · app1 0x310000 · ffat 0x610000 · coredump 0xff0000
-- 펌웨어 크기: 539,728 bytes (app) / bootloader 19,984 / partitions 3,072 / boot_app0 8,192
+- 펌웨어 크기: 539,614 bytes (app) / bootloader 19,984 / partitions 3,072 / boot_app0 8,192
 
 ## 시제품 1호 기능 (오프라인)
 
