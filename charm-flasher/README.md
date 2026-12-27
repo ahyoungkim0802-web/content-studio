@@ -18,8 +18,8 @@ Waveshare **ESP32-S3-Touch-AMOLED-1.75 / 1.75C** (ESP32-S3R8 · 16MB Flash · 8M
 
 - 빌드: Arduino-ESP32 core 3.3.10 · `esp32:esp32:esp32s3` · Flash 16MB(QIO) · Partition `app3M_fat9M_16MB` · PSRAM OPI · USB CDC On Boot
 - 파티션: nvs 0x9000(20K) · otadata 0xe000(8K) · app0 0x10000(3MB) · app1 0x310000 · ffat 0x610000 · coredump 0xff0000
-- 펌웨어 크기: **1,164,160 bytes** (app, 스케치 1,164,006 B / 37%) · bootloader 19,984 · partitions 3,072 · boot_app0 8,192
-- SHA256: `firmware.bin` `f2c463e97cf1572575ee7796ba935b2ade6b2607e0fdb64dc03b16d0d8433bdc` · `bootloader.bin` `b41be55a…` · `partitions.bin` `ace02503…` · `boot_app0.bin` `f94c5d78…`
+- 펌웨어 크기: **1,164,368 bytes** (app, 스케치 1,164,214 B / 37%) · bootloader 19,984 · partitions 3,072 · boot_app0 8,192
+- SHA256: `firmware.bin` `90b113f55b8c45c64d368e8693db3a569f6031f21983a320470ad0855d80029e` · `bootloader.bin` `b41be55a…` · `partitions.bin` `ace02503…` · `boot_app0.bin` `f94c5d78…`
 
 ## v2.1.0 변경점
 
@@ -40,7 +40,7 @@ Waveshare **ESP32-S3-Touch-AMOLED-1.75 / 1.75C** (ESP32-S3R8 · 16MB Flash · 8M
   1. **사과 (10 코인)** — 즉시 구매 → 홈으로 돌아와 몬스터가 냠냠 (포만감 +30, 기분 +15)
   2. **딸기 케이크 (25 코인)** — 즉시 구매 → 냠냠 + 하트 폭죽 (포만감 +60, 기분 +35)
   3. **별 모자 (50 코인)** — 1회 구매로 영구 해금, 구매 시 자동 착용. 다시 누르면 **착용/벗기 토글**. 착용 시 홈·퀴즈·클리어·레벨업 화면 몬스터 머리 위에 **픽셀 별 모자** 표시
-  4. **황금 왕관 (100 코인)** — 1회 구매로 영구 해금, **착용/벗기 토글**. 착용 시 **반짝이는 황금 왕관** 표시
+  4. **황금 왕관 (100 코인)** — 1회 구매로 영구 해금, **착용/벗기 토글**. 착용 시 **반짝이는 황금 왕관**(양옆 스파클이 260 ms마다 반짝) 표시
 - 코인이 모자라면 가격 칩이 어둡게 표시 + `코인이 부족해~`, 배부르면(포만감 ≥95) `배불러~` 안내.
 - **NVS 저장(`charm21`)**: XP · 코인 · 보유 아이템 비트마스크 · 현재 착용 액세서리 · 포만감 · 기분 · 단계 · 클리어 비트마스크 · 별점 → 재부팅 후 유지. 레벨 배지 3번 탭 → 전체 초기화.
 - **시리얼 연동**: `MW?`(상태에 coins 포함) / `MW:COINS <n>` (`MW:SNACKS` 별칭 유지) / `MW:XP` / `MW:STEP` / `MW:WORD` / `MW:RESET`.
