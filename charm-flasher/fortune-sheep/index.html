@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>한글 포춘 양 (Fortune Sheep 2027) v1.0.0 — 크롬 원클릭 설치 · 포춘 쿠키 다마고치</title>
+<meta name="description" content="한글 포춘 양(Fortune Sheep 2027) v1.0.0 — Waveshare ESP32-S3-Touch-AMOLED-1.75C(Rev1.1) 466×466 원형 AMOLED용 포춘 쿠키 다마고치 펌웨어를 크롬·엣지에서 USB로 원클릭 설치하는 페이지. 135개의 한글 포춘, 양 쓰다듬기, 건초 간식, 흔들어서 쿠키 깨기, 3개의 하트(애정), AXP2101 배터리 진단(BATFET·감지·충전 150mA)." />
+<meta property="og:title" content="한글 포춘 양 (Fortune Sheep 2027) — 포춘 쿠키 다마고치" />
+<meta property="og:description" content="크롬에서 버튼 한 번으로 한글 포춘 양 v1.0.0 펌웨어를 USB로 설치합니다. 완전 오프라인 · 0 토큰." />
+<meta property="og:image" content="img/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23FBF6EC' stroke='%23CDB08F' stroke-width='4'/%3E%3Ccircle cx='50' cy='44' r='24' fill='%23FFFCF4' stroke='%23CDB08F' stroke-width='4'/%3E%3Ccircle cx='41' cy='47' r='4' fill='%235E4433'/%3E%3Ccircle cx='59' cy='47' r='4' fill='%235E4433'/%3E%3Ccircle cx='50' cy='72' r='10' fill='%23F2C469' stroke='%23AC7229' stroke-width='4'/%3E%3C/svg%3E" />
+<script type="module" src="./esp-web-tools/install-button.js"></script>
+<style>
+  :root {
+    --bg: #FBF6EC;
+    --bg2: #FAF5F8;
+    --card: #FFFDF8;
+    --card2: #FFF7EA;
+    --line: #E4D6C1;
+    --ink: #4A3A2E;
+    --cocoa: #7A5C48;
+    --soft: #A88F7C;
+    --gold: #F2C469;
+    --gold-hi: #FFE2A0;
+    --gold-d: #D4953F;
+    --gold-ln: #AC7229;
+    --pink: #F4A6B8;
+    --peach: #F6BD93;
+    --coral: #F28A95;
+    --lilac: #E7D6E8;
+    --lilac-d: #C8B2CC;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .wrap { position: relative; max-width: 1000px; margin: 0 auto; padding: 26px 20px 72px; }
+  .crumb { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--soft); }
+  .crumb a { color: var(--soft); text-decoration: none; }
+  .crumb a:hover { color: var(--cocoa); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px dashed var(--gold-d); background: #FFF9EE; font-size: 12px; letter-spacing: .02em; color: var(--cocoa); }
+  .badge b { color: var(--gold-d); font-weight: 800; }
+
+  header.hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 24px; align-items: center; margin-top: 26px; }
+  @media (max-width: 840px) { header.hero { grid-template-columns: 1fr; gap: 6px; } }
+  .kicker { font-size: 13px; letter-spacing: .16em; color: var(--gold-d); font-weight: 800; margin: 0 0 8px; }
+  h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; margin: 0 0 4px; letter-spacing: -.02em; font-weight: 800; color: var(--cocoa); }
+  h1 em { font-style: normal; color: var(--gold-d); }
+  .tagline { font-size: clamp(17px, 2.2vw, 21px); color: var(--cocoa); font-weight: 700; margin: 0 0 12px; }
+  .lead { color: #6E5A4C; font-size: 16px; margin: 0 0 16px; max-width: 50ch; }
+  .lead b { color: var(--cocoa); }
+  .specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .specs li { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: #FFF9EE; color: var(--cocoa); border: 1px solid var(--line); }
+
+  .showcase { position: relative; height: 390px; }
+  .showcase .dev { position: absolute; border-radius: 50%; overflow: hidden; border: 9px solid #D9C4A8; background: var(--bg); box-shadow: 0 18px 36px rgba(122, 92, 72, .16); }
+  .showcase .dev img { width: 100%; height: 100%; display: block; }
+  .showcase .big { width: 300px; height: 300px; right: 70px; top: 34px; }
+  .showcase .s1 { width: 150px; height: 150px; right: -6px; bottom: 4px; transform: rotate(5deg); }
+  .showcase .s2 { width: 132px; height: 132px; left: 4px; bottom: 40px; transform: rotate(-6deg); }
+  @media (max-width: 840px) {
+    .showcase { height: 320px; margin-top: 10px; }
+    .showcase .big { width: 240px; height: 240px; right: 50%; transform: translateX(50%); top: 20px; }
+    .showcase .s1 { width: 116px; height: 116px; right: 0; bottom: 0; }
+    .showcase .s2 { width: 104px; height: 104px; left: 0; bottom: 24px; }
+  }
+
+  .install-card { margin-top: 28px; border-radius: 30px; padding: 26px 24px 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 22px 48px rgba(122, 92, 72, .12); position: relative; }
+  .install-card::before { content: ""; position: absolute; inset: 8px; border-radius: 24px; border: 1px dashed var(--line); pointer-events: none; }
+  .install-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; position: relative; }
+  .install-head h2 { font-size: 23px; margin: 0; color: var(--cocoa); letter-spacing: -.01em; }
+  .install-card p.small { color: var(--soft); font-size: 14px; margin: 4px 0 16px; position: relative; }
+  .browser-pill { font-size: 12.5px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); background: #FFFDF8; }
+  .browser-pill.ok { color: #6E8C57; border-color: #B9D49C; background: #F4F8EC; }
+
+  esp-web-install-button { display: block; position: relative; }
+  .install-btn {
+    appearance: none; cursor: pointer; width: 100%; border: 0; border-radius: 999px;
+    padding: 19px 26px 16px; font-size: 21px; font-weight: 800; letter-spacing: -.01em; color: #4A3A2E;
+    font-family: inherit;
+    background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 58%, #E9B357 100%);
+    box-shadow: 0 7px 0 var(--gold-ln), 0 18px 30px rgba(212, 149, 63, .22);
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .install-btn:hover { filter: brightness(1.03); }
+  .install-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--gold-ln), 0 8px 16px rgba(212, 149, 63, .18); }
+  .install-btn .ico { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #7A5C48; margin-right: 10px; transform: translateY(-1px); }
+  .install-note { margin-top: 14px; font-size: 13.5px; color: var(--soft); position: relative; }
+  .install-note code, p code, li code { color: var(--gold-d); background: #FFF6E4; padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+  .warn { margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 18px; background: #FFF3EE; border: 1px solid #F3C9B8; color: #8A5A45; font-size: 14px; position: relative; }
+  .warn b { color: #7A4428; }
+  .hint { margin-top: 12px; padding: 12px 15px; border-radius: 18px; background: #F6F1F8; border: 1px solid var(--lilac-d); color: #6B5A6E; font-size: 14px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  @media (max-width: 840px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 22px; }
+  .card h3 { margin: 0 0 14px; font-size: 18.5px; color: var(--cocoa); display: flex; align-items: center; gap: 9px; }
+  .card h3 .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--gold); transform: rotate(45deg); display: inline-block; }
+  .card h3 .dot.p { background: var(--pink); }
+  .card h3 .dot.l { background: var(--lilac-d); }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { position: relative; padding: 0 0 15px 44px; counter-increment: s; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #4A3A2E; background: var(--gold); box-shadow: 0 3px 0 var(--gold-ln); }
+  ol.steps li b { color: var(--cocoa); }
+  ol.steps li span { color: #7C695B; font-size: 14.5px; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #FFF6E4; border: 1px solid var(--line); border-radius: 7px; padding: 1px 7px; color: var(--cocoa); white-space: nowrap; }
+
+  ul.ctrl { list-style: none; margin: 0; padding: 0; }
+  ul.ctrl li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  ul.ctrl li:last-child { border-bottom: 0; }
+  ul.ctrl .k { flex: 0 0 116px; font-weight: 800; color: var(--gold-d); font-size: 13.5px; }
+  ul.ctrl .v { color: #6E5A4C; }
+  ul.ctrl .v b { color: var(--cocoa); }
+
+  .bat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0 4px; }
+  @media (max-width: 600px) { .bat-grid { grid-template-columns: 1fr; } }
+  .bat-item { background: #FFF9EE; border: 1px solid var(--line); border-radius: 16px; padding: 10px 13px; font-size: 13.5px; color: #6E5A4C; }
+  .bat-item b { display: block; color: var(--cocoa); font-size: 14px; margin-bottom: 2px; }
+
+  details.faq { border-bottom: 1px dashed var(--line); padding: 10px 0; }
+  details.faq:last-child { border-bottom: 0; }
+  details.faq summary { cursor: pointer; font-weight: 700; color: var(--cocoa); font-size: 15px; }
+  details.faq p { margin: 8px 0 2px; font-size: 14px; color: #6E5A4C; }
+
+  section.gallery { margin-top: 26px; }
+  section.gallery h3 { font-size: 19px; color: var(--cocoa); margin: 0 0 14px; display: flex; align-items: center; gap: 9px; }
+  section.gallery h3 .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--pink); transform: rotate(45deg); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .gallery-grid figure { margin: 0; text-align: center; }
+  .gallery-grid img { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 5px solid #D9C4A8; display: block; box-shadow: 0 10px 22px rgba(122, 92, 72, .12); background: var(--bg); }
+  .gallery-grid figcaption { margin-top: 8px; font-size: 12.5px; color: var(--soft); }
+
+  footer { margin-top: 30px; color: var(--soft); font-size: 12.5px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer code { color: var(--gold-d); }
+  .unsupported-box { padding: 16px 18px; border-radius: 16px; background: #FFF3EE; border: 1px solid #F3C9B8; color: #8A5A45; font-size: 14.5px; }
+  .unsupported-box b { color: #7A4428; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="crumb">
+    <a href="../">← charm-flasher</a>
+    <span class="badge">FORTUNE SHEEP · <b>v1.0.0</b></span>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">한글 포춘 양 1호 · 포춘 쿠키 다마고치</p>
+      <h1>한글 포춘 양 <em>(Fortune Sheep 2027)</em></h1>
+      <p class="tagline">흔들어서 깨는 쿠키, 매일의 한 줄 위로</p>
+      <p class="lead">버터 크림빛 원형 화면 위에서 <b>복슬복슬 아기 양</b>이 황금 포춘 쿠키를 안고 있어요. 쿠키를 톡 누르거나 <b>보드를 흔들면</b> 쿠키가 갈라지며 <b>135개의 한글 포춘</b> 중 한 줄이 종이 쪽지에 또렷하게 나타나요. 머리를 쓰다듬고, 건초 간식을 주고, 하트 세 개를 채워 보세요. <b>완전 오프라인 · 0 토큰</b>.</p>
+      <ul class="specs">
+        <li>Waveshare ESP32-S3-Touch-AMOLED-1.75C (Rev1.1)</li>
+        <li>466 × 466 원형 AMOLED</li>
+        <li>135개 한글 포춘 · Galmuri 픽셀 폰트</li>
+        <li>흔들기(QMI8658) · 터치 · BOOT 키</li>
+        <li>AXP2101 배터리 진단 · BATFET 켜기</li>
+        <li>펌웨어 v1.0.0 · 504 KB</li>
+      </ul>
+    </div>
+    <div class="showcase" aria-hidden="true">
+      <div class="dev big"><img src="img/main-idle.png" alt="" /></div>
+      <div class="dev s1"><img src="img/open-2.png" alt="" /></div>
+      <div class="dev s2"><img src="img/main-pet.png" alt="" /></div>
+    </div>
+  </header>
+
+  <section class="install-card" id="install">
+    <div class="install-head">
+      <h2>한글 포춘 양 설치하기</h2>
+      <span id="browser-pill" class="browser-pill">브라우저 확인 중…</span>
+    </div>
+    <p class="small">USB-C 케이블로 보드를 연결한 뒤 아래 버튼을 누르고, 열리는 포트 목록에서 보드를 선택하세요.</p>
+
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" class="install-btn" id="install-btn"><span class="ico"></span>한글 포춘 양 설치하기</button>
+      <div slot="unsupported" class="unsupported-box">
+        <b>이 브라우저에서는 USB 설치를 할 수 없어요.</b><br />
+        맥·윈도우의 <b>크롬(Chrome)</b> 또는 <b>엣지(Edge)</b>에서 이 페이지를 다시 열어 주세요. (사파리·파이어폭스는 지원하지 않습니다)
+      </div>
+      <div slot="notsupported" class="unsupported-box">
+        <b>지금 주소에서는 USB 연결을 쓸 수 없어요.</b><br />
+        페이지 주소가 <code>https://</code>로 시작하는지 확인해 주세요.
+      </div>
+    </esp-web-install-button>
+
+    <div class="install-note">
+      연결 후 보이는 포트 이름은 보통 <code>USB JTAG/serial debug unit</code> 이에요. 설치 중 <b>Erase device</b>(기기 지우기) 체크박스는 <b>체크한 채로</b> 진행해 주세요.
+    </div>
+    <div class="hint">
+      이전에 Wordie(몬스터 참) 펌웨어를 올렸던 보드라면, 1.75C 전용 핀 설정(리셋 1/2번, I2S MCLK 16번)이 들어간 <b>한글 포춘 양 v1.0.0</b>을 새로 설치해야 화면·터치·배터리가 정상 동작해요.
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h3><span class="dot"></span>이 순서대로 하면 돼요</h3>
+      <ol class="steps">
+        <li><b>크롬(Chrome) 또는 엣지(Edge)로 이 페이지를 엽니다.</b><br /><span>맥·윈도우 모두 OK. 사파리·파이어폭스는 USB 설치를 지원하지 않아요.</span></li>
+        <li><b>USB-C 케이블로 보드를 컴퓨터에 연결합니다.</b><br /><span>충전 전용이 아닌 <b>데이터 전송이 되는 케이블</b>이어야 해요.</span></li>
+        <li><b>[한글 포춘 양 설치하기] 버튼을 누릅니다.</b><br /><span>포트 선택 창이 뜨면 연결된 보드를 고르세요. <kbd>USB JTAG/serial debug unit</kbd></span></li>
+        <li><b>설치가 끝나면 보드가 자동으로 다시 켜집니다.</b><br /><span><b>FORTUNE SHEEP · 한글 포춘 양 · v1.0.0</b> 스플래시 → 양이 있는 메인 화면이 나와요.</span></li>
+        <li><b>포트가 안 보이거나 설치가 실패하면 → BOOT 버튼 팁</b><br /><span>보드의 <kbd>BOOT</kbd> 버튼을 누른 채로 USB를 꽂고, 2초 뒤 떼고 다시 시도해 보세요. 케이블·USB 포트를 바꿔 보는 것도 좋아요.</span></li>
+      </ol>
+    </section>
+
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <section class="card">
+        <h3><span class="dot p"></span>이렇게 놀아요</h3>
+        <ul class="ctrl">
+          <li><span class="k">양 쓰다듬기</span><span class="v"><b>양의 머리(얼굴·털)를 톡</b> → 눈웃음 + 볼터치 + 하트가 두둥실. 애정 +7</span></li>
+          <li><span class="k">쿠키 깨기</span><span class="v"><b>안고 있는 쿠키를 톡</b>, 또는 <b>보드를 흔들기</b>, 또는 <b>BOOT 키 짧게</b> → 쿠키가 갈라지며 한글 포춘 한 줄. 애정 +4</span></li>
+          <li><span class="k">건초 간식</span><span class="v"><b>아래 하트 3개를 톡</b> → 건초 냠냠 + 하트 회복. 애정 +34</span></li>
+          <li><span class="k">돌아가기</span><span class="v">운세 화면은 <b>다시 탭</b>하거나 <b>12초</b> 뒤 자동으로 메인으로 돌아와요.</span></li>
+          <li><span class="k">시계 · 배터리</span><span class="v">시계는 <b>11:24</b>에서 시작해 1분씩 흘러가요(자정이 지나면 ‘오늘의 운세’가 새로 시작). 시계 아래 <b>배터리 아이콘+%</b>를 톡 누르면 <b>배터리 진단 카드</b>가 열려요.</span></li>
+          <li><span class="k">화면 끄기</span><span class="v"><b>PWR 키 짧게</b> → 화면 꺼짐/켜짐. 아무 곳이나 탭해도 다시 켜져요.</span></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3><span class="dot l"></span>자주 묻는 것</h3>
+        <details class="faq"><summary>포트 목록에 보드가 안 보여요</summary><p>① BOOT 버튼을 누른 채 USB를 꽂았다가 2초 뒤 떼어 보세요(다운로드 모드). ② 데이터 케이블인지 확인하세요. ③ 허브 없이 컴퓨터 USB 포트에 바로 꽂아 보세요.</p></details>
+        <details class="faq"><summary>운세가 멈추거나 안 바뀌어요</summary><p>같은 날에는 최근에 본 운세를 피해 새 운세가 나와요. 135개를 하루에 다 보면 다시 처음부터 돌아가요. 자정이 지나거나, 보드를 껐다 켜면 ‘오늘의 운세’가 새로 시작돼요.</p></details>
+        <details class="faq"><summary>소리가 들리나요?</summary><p>쿠키가 깨질 때 <b>아주 작은 3음 차임</b>, 쓰다듬을 때 부드러운 2음, 간식 냠냠 소리가 들어 있어요(ES8311). 소리 초기화가 실패해도 화면 동작에는 전혀 지장이 없어요.</p></details>
+        <details class="faq"><summary>인터넷이나 계정이 필요한가요?</summary><p>아니요. 135개 한글 포춘, Galmuri 픽셀 폰트, 양·쿠키·하트 스프라이트가 모두 보드 안에 들어 있어 <b>완전 오프라인</b>으로 동작해요. Wi-Fi·NTP·토큰이 전혀 필요 없습니다.</p></details>
+        <details class="faq"><summary>껐다 켜도 유지되나요?</summary><p>네. 애정(하트), 마지막·오늘의 운세, 오늘 본 운세 기록이 보드 내부 저장소(NVS <code>fsheep</code>)에 저장돼요. Erase를 체크해 새로 설치할 때만 초기화됩니다.</p></details>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:18px;">
+    <h3><span class="dot p"></span>배터리 진단 — USB-C를 뽑아도 켜져 있게 (AXP2101)</h3>
+    <p style="font-size:14.5px;color:#6E5A4C;margin:0 0 6px;">
+      한글 포춘 양 v1.0.0은 부팅할 때 AXP2101을 <b>명시적으로</b> 설정합니다:
+      <b>BATFET 켜기</b>(REG 0x12 bit3 — 배터리만으로 시스템이 유지되도록), <b>배터리 감지 켜기</b>(REG 0x68 bit0),
+      <b>충전 켜기 + 워치독 끄기</b>(REG 0x18), 그리고 DTP502030 <b>250mAh</b> 셀에 맞춘
+      <b>충전 전류 150mA · 사전충전 50mA · 종료 25mA · 목표 4.20V</b>(REG 0x61~0x64), 저전압 경고 15%·종료 0%(REG 0x1A)예요.
+    </p>
+    <div class="bat-grid">
+      <div class="bat-item"><b>메인 화면</b>시계 아래에 작은 배터리 아이콘과 <b>%</b>가 보여요. 배터리가 감지되지 않으면 <b>BAT?</b>가 뜨고, 충전 중이면 번개 표시가 켜져요.</div>
+      <div class="bat-item"><b>진단 카드 (그 줄을 톡)</b>배터리 전압·%, USB 전압, 충전중/방전중/완충/대기, <b>BATFET 켜짐/꺼짐</b>, <b>감지 켜짐/꺼짐</b>, 설정값을 1초마다 새로 읽어 보여 줘요.</div>
+    </div>
+    <div class="warn">
+      <span>🔋</span>
+      <div>
+        <b>설치 후 이렇게 확인해 보세요.</b> ① USB를 꽂은 채 진단 카드를 열었을 때 <b>배터리 3.xxV (xx%)</b>가 보이고 <b>BATFET 켜짐</b>이면 정상이에요. ② 그 상태에서 <b>USB-C를 뽑았을 때 화면이 그대로 켜져 있으면 해결</b>! ③ 만약 <b>배터리 감지 안 됨(0V)</b>이라면 AXP2101이 셀을 아예 못 보고 있다는 뜻이에요 — 배터리 커넥터가 끝까지 꽂혔는지, 보호회로가 잠겨 있지 않은지(새 배터리는 한 번 충전해야 풀리는 경우가 있어요), 다른 배터리로도 같은지 확인해 주세요. ④ <b>BATFET 꺼짐</b>으로 보이면 한 번 더 재설치(Erase 체크)해 주세요. PC 시리얼(115200)에서 <code>[fs] PWR ...</code> 로그로도 같은 값을 볼 수 있어요.
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h3><span class="dot p"></span>화면 미리보기 (466×466 실제 픽셀)</h3>
+    <div class="gallery-grid">
+      <figure><img src="img/main-idle.png" alt="" /><figcaption>메인 — 활짝 뜬 눈 · 하트 2개</figcaption></figure>
+      <figure><img src="img/main-blink.png" alt="" /><figcaption>메인 — 깜빡임</figcaption></figure>
+      <figure><img src="img/main-pet.png" alt="" /><figcaption>쓰다듬기 — 눈웃음 · 볼터치</figcaption></figure>
+      <figure><img src="img/main-feed.png" alt="" /><figcaption>건초 간식 — 냠냠</figcaption></figure>
+      <figure><img src="img/open-1.png" alt="" /><figcaption>운세 — 한 줄 (“천천히 가도 괜찮아”)</figcaption></figure>
+      <figure><img src="img/open-2.png" alt="" /><figcaption>운세 — 두 줄 (“오늘의 작은 용기가 / 내일의 문을 열어”)</figcaption></figure>
+      <figure><img src="img/open-3.png" alt="" /><figcaption>운세 — “한 걸음만 더, 그게 전부야”</figcaption></figure>
+      <figure><img src="img/open-4.png" alt="" /><figcaption>운세 — “어둠이 깊을수록 별은 밝아져”</figcaption></figure>
+      <figure><img src="img/info-bat.png" alt="" /><figcaption>배터리 진단 — 정상 (3.92V · 78%)</figcaption></figure>
+      <figure><img src="img/info-nobat.png" alt="" /><figcaption>배터리 진단 — 감지 안 됨</figcaption></figure>
+      <figure><img src="img/main-nobat.png" alt="" /><figcaption>배터리 없음 — BAT?</figcaption></figure>
+      <figure><img src="img/main-charging.png" alt="" /><figcaption>충전 중 — 번개 표시</figcaption></figure>
+      <figure><img src="img/splash.png" alt="" /><figcaption>스플래시</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>
+    <span>한글 포춘 양 (Fortune Sheep 2027) <code>v1.0.0</code> · ESP32-S3-Touch-AMOLED-1.75C Rev1.1 · 466×466 CO5300 · CST9217 · QMI8658 · AXP2101 · ES8311</span>
+    <span>설치 도구: ESP Web Tools 10.5.2 (Web Serial)</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var pill = document.getElementById('browser-pill');
+    var ua = navigator.userAgent;
+    var isChromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox\//.test(ua);
+    var secure = window.isSecureContext;
+    var hasSerial = 'serial' in navigator;
+    if (hasSerial && isChromium) {
+      pill.textContent = '✓ 설치 가능한 브라우저예요';
+      pill.classList.add('ok');
+    } else if (!secure) {
+      pill.textContent = 'https 주소에서 열어 주세요';
+    } else if (!isChromium) {
+      pill.textContent = '크롬·엣지에서 열어 주세요';
+    } else {
+      pill.textContent = 'USB 시리얼을 쓸 수 없는 브라우저예요';
+    }
+  })();
+</script>
+</body>
+</html>

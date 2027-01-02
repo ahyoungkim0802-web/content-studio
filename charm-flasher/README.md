@@ -1,5 +1,8 @@
 # Wordie (워디) — 초등~수능 1,000단어 완전판 · 웹 플래셔 (charm-flasher)
 
+> 🐑 **다른 설치 페이지**: [`fortune-sheep/`](fortune-sheep/) — 한글 포춘 양(Fortune Sheep 2027) v1.0.0 · ESP32-S3-Touch-AMOLED-1.75C(Rev1.1) 전용 · [라이브](https://ahyoungkim0802-web.github.io/content-studio/charm-flasher/fortune-sheep/)
+
+
 Waveshare **ESP32-S3-Touch-AMOLED-1.75 / 1.75C** (ESP32-S3R8 · 16MB Flash · 8MB OPI PSRAM · CO5300 466×466 원형 AMOLED · CST9217 터치 · ES8311+NS4150B 오디오 · AXP2101 PMIC)
 보드용 **MONSTER WORLD 영영 어휘 다마고치 「Wordie (워디)」 v3.1.0** 펌웨어와 ESP Web Tools 원클릭 설치 페이지입니다.
 
